@@ -795,6 +795,7 @@ npm dist-tags:
 One dependency change per commit.
 Verbs follow the **dependency** SemVer:
 `Patch X to vA.B.C` (patch), `Update X to vA.B.C` (minor), `Upgrade X to vA.B.C` (major).
+A lock file maintenance commit (only `package-lock.json` changes) has the title `Refresh the lockfile`.
 
 - `@perfective/eslint-config` is the only runtime dependency (`~` range).
   Its update brings ESLint, `typescript-eslint`, and the base plugins;
@@ -828,6 +829,9 @@ Renovate (`renovate.json`) opens one PR for each dependency update, and does not
 The Dependency Dashboard issue is the backlog.
 `rangeStrategy: bump` changes the `devDependencies` pin and the `peerDependencies` range together with the lockfile.
 `@perfective/build` updates wait for approval in the Dependency Dashboard, because they must be last.
+Each week, Renovate also opens a lock file maintenance PR (`lockFileMaintenance`),
+titled `Refresh the lockfile`, on the `renovate/lock-file-maintenance` branch.
+This PR regenerates `package-lock.json` and is the only path for transitive dependency updates.
 
 ### Agent skills
 
