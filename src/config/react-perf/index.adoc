@@ -5,28 +5,20 @@ The `link:https://github.com/cvazac/eslint-plugin-react-perf[eslint-plugin-react
 https://medium.com/@esamatti/react-js-pure-render-performance-anti-pattern-fb88c101332f[performance-minded]
 React linting rules.
 
-[cols="~,1,1,1"]
+[cols="~,1"]
 |===
-| Rule | Recommended | Fixed | Config
+| Rule | Config
 
 | `link:{eslint-react-perf-rules}/jsx-no-jsx-as-prop.md[react-perf/jsx-no-jsx-as-prop]`
-|
-|
 | Error
 
-| `link:{eslint-react-perf-rules}/jsx-no-new-array-as-prop.md[react-perf/jsx-no-new-array-as-prop]`
-| Yes
-|
+| `link:{eslint-react-perf-rules}/jsx-no-new-array-as-prop.md[react-perf/jsx-no-new-array-as-prop]` [recommended]
 | Error
 
-| `link:{eslint-react-perf-rules}/jsx-no-new-function-as-prop.md[react-perf/jsx-no-new-function-as-prop]`
-| Yes
-|
+| `link:{eslint-react-perf-rules}/jsx-no-new-function-as-prop.md[react-perf/jsx-no-new-function-as-prop]` [recommended]
 | Error
 
-| `link:{eslint-react-perf-rules}/jsx-no-new-object-as-prop.md[react-perf/jsx-no-new-object-as-prop]`
-| Yes
-|
+| `link:{eslint-react-perf-rules}/jsx-no-new-object-as-prop.md[react-perf/jsx-no-new-object-as-prop]` [recommended]
 | Error
 
 |===
