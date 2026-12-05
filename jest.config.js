@@ -1,4 +1,4 @@
-// eslint-disable-next-line import/no-anonymous-default-export -- config file
+// eslint-disable-next-line import-x/no-anonymous-default-export -- config file
 export default {
     testEnvironment: 'node',
     rootDir: './spec',

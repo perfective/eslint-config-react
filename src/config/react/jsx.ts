@@ -28,7 +28,7 @@ export const reactJsxRules: Record<string, unknown> = {
         checkLocalVariables: true,
         checkInlineFunction: true,
     }],
-    // Deprecated. Use https://eslint.style/rules/jsx/jsx-indent.
+    // Deprecated. Use https://eslint.style/rules/indent with the `jsx` option.
     'react/jsx-indent': 'off',
     // Deprecated. Use https://eslint.style/rules/jsx/jsx-indent-props.
     'react/jsx-indent-props': 'off',
@@ -87,7 +87,7 @@ export const reactJsxRules: Record<string, unknown> = {
     'react/jsx-one-expression-per-line': 'off',
     // Deprecated. Use https://eslint.style/rules/jsx/jsx-pascal-case.
     'react/jsx-pascal-case': 'off',
-    // Deprecated. Use https://eslint.style/rules/jsx/jsx-props-no-multi-spaces.
+    // Deprecated. Use https://eslint.style/rules/no-multi-spaces.
     'react/jsx-props-no-multi-spaces': 'off',
     'react/jsx-props-no-spreading': ['error', {
         html: 'enforce',
@@ -97,8 +97,17 @@ export const reactJsxRules: Record<string, unknown> = {
     }],
     // Deprecated since eslint-plugin-react v7.32.0. Use `react/sort-default-props`.
     'react/jsx-sort-default-props': 'off',
-    // Deprecated. Use https://eslint.style/rules/jsx/jsx-sort-props.
-    'react/jsx-sort-props': 'off',
+    // Replaces `@stylistic/jsx-sort-props`, which @stylistic/eslint-plugin v6.0.0 removed.
+    'react/jsx-sort-props': ['warn', {
+        callbacksLast: true,
+        shorthandFirst: true,
+        shorthandLast: false,
+        ignoreCase: false,
+        noSortAlphabetically: false,
+        reservedFirst: true,
+        multiline: 'ignore',
+        locale: 'auto',
+    }],
     // Deprecated since eslint-plugin-react v7.0.0. Use `react/jsx-tag-spacing`.
     'react/jsx-space-before-closing': 'off',
     // Deprecated. Use https://eslint.style/rules/jsx/jsx-tag-spacing.

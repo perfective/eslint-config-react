@@ -1,6 +1,6 @@
 import { Linter } from 'eslint';
 
-import { perfectiveEslintConfig, typescriptFiles } from '@perfective/eslint-config';
+import { ecmaFiles, LinterConfig, perfectiveEslintConfig, typescriptFiles } from '@perfective/eslint-config';
 
 import { jsxA11yConfig } from './jsx-a11y/jsx-a11y-config';
 import { reactConfig } from './react/react-config';
@@ -14,13 +14,14 @@ import { unicornPreventAbbreviations } from './unicorn/rules/unicorn';
  *
  * @since v0.17.0
  */
-export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Linter.Config[] {
+export function perfectiveEslintReactConfig(configs: LinterConfig[] = []): Linter.Config[] {
     return perfectiveEslintConfig([
         jsxA11yConfig,
         reactConfig,
         reactHooksConfig,
         reactPerfConfig,
         {
+            files: ecmaFiles,
             rules: {
                 '@stylistic/indent': ['warn', 4, {
                     // TODO: Research more options using https://astexplorer.net
@@ -33,8 +34,13 @@ export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Lint
                          */
                         'TSTypeParameterInstantiation',
                     ],
+                    jsx: 4,
                 }],
-                'unicorn/prevent-abbreviations': ['warn', unicornPreventAbbreviations()],
+                // Conflicts with `react/jsx-boolean-value`, which requires explicit `true` values
+                '@stylistic/jsx-shorthand-boolean': 'off',
+                // Conflicts with `react/jsx-fragments`, which requires the `React.Fragment` element
+                '@stylistic/jsx-shorthand-fragment': 'off',
+                'unicorn/name-replacements': ['warn', unicornPreventAbbreviations()],
             },
         },
         {

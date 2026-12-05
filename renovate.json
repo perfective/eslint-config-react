@@ -32,7 +32,7 @@
                 "eslint-import-resolver-typescript",
                 "eslint-plugin-array-func",
                 "eslint-plugin-cypress",
-                "eslint-plugin-import",
+                "eslint-plugin-import-x",
                 "eslint-plugin-jest",
                 "eslint-plugin-jest-dom",
                 "eslint-plugin-jsdoc",

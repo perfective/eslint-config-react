@@ -14,17 +14,29 @@ for compatibility with React.
 |===
 | Rule | Recommended | Fixed | Config
 
-| `@typescript-eslint/indent`
+| `@stylistic/indent`
 |
 |
 | Warning
+
+| `@stylistic/jsx-shorthand-boolean`
+|
+|
+| Off
+4+| Conflicts with `react/jsx-boolean-value`.
+
+| `@stylistic/jsx-shorthand-fragment`
+|
+|
+| Off
+4+| Conflicts with `react/jsx-fragments`.
 
 | `@typescript-eslint/naming-convention`
 |
 |
 | Error
 
-| `unicorn/prevent-abbreviations`
+| `unicorn/name-replacements`
 |
 |
 | Warning
