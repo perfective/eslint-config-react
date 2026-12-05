@@ -4,188 +4,129 @@
 The `link:https://github.com/jsx-eslint/eslint-plugin-jsx-a11y[eslint-plugin-jsx-a11y]` provides
 accessibility linting rules for JSX elements.
 
-[cols="~,1,1,1"]
+[cols="~,1"]
 |===
-| Rule | Recommended | Fixed | Config
+| Rule | Config
 
-| `link:{eslint-jsx-a11y-rules}/accessible-emoji.md[jsx-a11y/accessible-emoji]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/accessible-emoji.md[jsx-a11y/accessible-emoji]` [deprecated]
+| Off
+2+| Deprecated since eslint-plugin-jsx-a11y v6.4.0, as screen readers read emoji.
+
+| `link:{eslint-jsx-a11y-rules}/alt-text.md[jsx-a11y/alt-text]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/alt-text.md[jsx-a11y/alt-text]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/anchor-ambiguous-text.md[jsx-a11y/anchor-ambiguous-text]`
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/anchor-has-content.md[jsx-a11y/anchor-has-content]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/anchor-has-content.md[jsx-a11y/anchor-has-content]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/anchor-is-valid.md[jsx-a11y/anchor-is-valid]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/anchor-is-valid.md[jsx-a11y/anchor-is-valid]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/aria-activedescendant-has-tabindex.md[jsx-a11y/aria-activedescendant-has-tabindex]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/aria-activedescendant-has-tabindex.md[jsx-a11y/aria-activedescendant-has-tabindex]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/aria-props.md[jsx-a11y/aria-props]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/aria-props.md[jsx-a11y/aria-props]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/aria-proptypes.md[jsx-a11y/aria-proptypes]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/aria-proptypes.md[jsx-a11y/aria-proptypes]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/aria-role.md[jsx-a11y/aria-role]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/aria-role.md[jsx-a11y/aria-role]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/aria-unsupported-elements.md[jsx-a11y/aria-unsupported-elements]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/aria-unsupported-elements.md[jsx-a11y/aria-unsupported-elements]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/autocomplete-valid.md[jsx-a11y/autocomplete-valid]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/autocomplete-valid.md[jsx-a11y/autocomplete-valid]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/click-events-have-key-events.md[jsx-a11y/click-events-have-key-events]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/click-events-have-key-events.md[jsx-a11y/click-events-have-key-events]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/heading-has-content.md[jsx-a11y/heading-has-content]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/control-has-associated-label.md[jsx-a11y/control-has-associated-label]`
+| Error
+2+| Ignores the elements and roles that the plugin presets ignore.
+
+| `link:{eslint-jsx-a11y-rules}/heading-has-content.md[jsx-a11y/heading-has-content]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/html-has-lang.md[jsx-a11y/html-has-lang]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/html-has-lang.md[jsx-a11y/html-has-lang]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/iframe-has-title.md[jsx-a11y/iframe-has-title]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/iframe-has-title.md[jsx-a11y/iframe-has-title]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/img-redundant-alt.md[jsx-a11y/img-redundant-alt]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/img-redundant-alt.md[jsx-a11y/img-redundant-alt]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/interactive-supports-focus.md[jsx-a11y/interactive-supports-focus]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/interactive-supports-focus.md[jsx-a11y/interactive-supports-focus]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/label-has-associated-control.md[jsx-a11y/label-has-associated-control]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/label-has-associated-control.md[jsx-a11y/label-has-associated-control]` [recommended]
 | Error
+
+| `link:{eslint-jsx-a11y-rules}/label-has-for.md[jsx-a11y/label-has-for]` [deprecated]
+| Off
+2+| Deprecated since eslint-plugin-jsx-a11y v6.1.0. Use `jsx-a11y/label-has-associated-control`.
 
 | `link:{eslint-jsx-a11y-rules}/lang.md[jsx-a11y/lang]`
-| Yes
-|
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/media-has-caption.md[jsx-a11y/media-has-caption]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/media-has-caption.md[jsx-a11y/media-has-caption]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/mouse-events-have-key-events.md[jsx-a11y/mouse-events-have-key-events]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/mouse-events-have-key-events.md[jsx-a11y/mouse-events-have-key-events]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/no-access-key.md[jsx-a11y/no-access-key]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/no-access-key.md[jsx-a11y/no-access-key]` [recommended]
 | Error
 
 | `link:{eslint-jsx-a11y-rules}/no-aria-hidden-on-focusable.md[jsx-a11y/no-aria-hidden-on-focusable]`
-|
-|
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/no-autofocus.md[jsx-a11y/no-autofocus]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/no-autofocus.md[jsx-a11y/no-autofocus]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/no-distracting-elements.md[jsx-a11y/no-distracting-elements]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/no-distracting-elements.md[jsx-a11y/no-distracting-elements]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/no-interactive-element-to-noninteractive-role.md[jsx-a11y/no-interactive-element-to-noninteractive-role]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/no-interactive-element-to-noninteractive-role.md[jsx-a11y/no-interactive-element-to-noninteractive-role]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/no-noninteractive-element-interactions.md[jsx-a11y/no-noninteractive-element-interactions]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/no-noninteractive-element-interactions.md[jsx-a11y/no-noninteractive-element-interactions]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/no-noninteractive-element-to-interactive-role.md[jsx-a11y/no-noninteractive-element-to-interactive-role]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/no-noninteractive-element-to-interactive-role.md[jsx-a11y/no-noninteractive-element-to-interactive-role]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/no-noninteractive-tabindex.md[jsx-a11y/no-noninteractive-tabindex]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/no-noninteractive-tabindex.md[jsx-a11y/no-noninteractive-tabindex]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/no-onchange.md[jsx-a11y/no-onchange]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/no-onchange.md[jsx-a11y/no-onchange]` [deprecated]
+| Off
+2+| Deprecated since eslint-plugin-jsx-a11y v6.5.0, as the `onBlur` handler is worse for accessibility.
+
+| `link:{eslint-jsx-a11y-rules}/no-redundant-roles.md[jsx-a11y/no-redundant-roles]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/no-redundant-roles.md[jsx-a11y/no-redundant-roles]`
-| Yes
-|
-| Error
-
-| `link:{eslint-jsx-a11y-rules}/no-static-element-interactions.md[jsx-a11y/no-static-element-interactions]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/no-static-element-interactions.md[jsx-a11y/no-static-element-interactions]` [recommended]
 | Error
 
 | `link:{eslint-jsx-a11y-rules}/prefer-tag-over-role.md[jsx-a11y/prefer-tag-over-role]`
-|
-|
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/role-has-required-aria-props.md[jsx-a11y/role-has-required-aria-props]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/role-has-required-aria-props.md[jsx-a11y/role-has-required-aria-props]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/role-supports-aria-props.md[jsx-a11y/role-supports-aria-props]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/role-supports-aria-props.md[jsx-a11y/role-supports-aria-props]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/scope.md[jsx-a11y/scope]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/scope.md[jsx-a11y/scope]` [recommended]
 | Error
 
-| `link:{eslint-jsx-a11y-rules}/tabindex-no-positive.md[jsx-a11y/tabindex-no-positive]`
-| Yes
-|
+| `link:{eslint-jsx-a11y-rules}/tabindex-no-positive.md[jsx-a11y/tabindex-no-positive]` [recommended]
 | Error
 
 |===

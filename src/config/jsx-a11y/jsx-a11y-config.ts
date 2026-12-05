@@ -7,8 +7,12 @@ export function jsxA11yConfig(): Linter.Config {
             'jsx-a11y': jsxA11yPlugin,
         },
         rules: {
-            'jsx-a11y/accessible-emoji': 'error',
+            // Deprecated since eslint-plugin-jsx-a11y v6.4.0. Screen readers read emoji.
+            'jsx-a11y/accessible-emoji': 'off',
             'jsx-a11y/alt-text': 'error',
+            'jsx-a11y/anchor-ambiguous-text': ['error', {
+                words: ['click here', 'here', 'link', 'a link', 'learn more'],
+            }],
             'jsx-a11y/anchor-has-content': ['error', {
                 components: [],
             }],
@@ -30,6 +34,26 @@ export function jsxA11yConfig(): Linter.Config {
                 inputComponents: [],
             }],
             'jsx-a11y/click-events-have-key-events': 'error',
+            // The ignored elements and roles get their labels from other elements,
+            // or are checked by jsx-a11y/label-has-associated-control (as in the plugin presets).
+            'jsx-a11y/control-has-associated-label': ['error', {
+                labelAttributes: [],
+                controlComponents: [],
+                ignoreElements: ['audio', 'canvas', 'embed', 'input', 'textarea', 'tr', 'video'],
+                ignoreRoles: [
+                    'grid',
+                    'listbox',
+                    'menu',
+                    'menubar',
+                    'radiogroup',
+                    'row',
+                    'tablist',
+                    'toolbar',
+                    'tree',
+                    'treegrid',
+                ],
+                depth: 2,
+            }],
             'jsx-a11y/heading-has-content': ['error', {
                 components: [],
             }],
@@ -42,6 +66,7 @@ export function jsxA11yConfig(): Linter.Config {
             'jsx-a11y/interactive-supports-focus': ['error', {
                 tabbable: [],
             }],
+            // The `both` assertion requires a nested control with a matching `htmlFor`, which is not common.
             'jsx-a11y/label-has-associated-control': ['error', {
                 labelComponents: [],
                 labelAttributes: [],
@@ -49,6 +74,8 @@ export function jsxA11yConfig(): Linter.Config {
                 assert: 'either',
                 depth: 2,
             }],
+            // Deprecated since eslint-plugin-jsx-a11y v6.1.0. Use `jsx-a11y/label-has-associated-control`.
+            'jsx-a11y/label-has-for': 'off',
             'jsx-a11y/lang': 'error',
             'jsx-a11y/media-has-caption': ['error', {
                 audio: [],
@@ -56,8 +83,8 @@ export function jsxA11yConfig(): Linter.Config {
                 track: [],
             }],
             'jsx-a11y/mouse-events-have-key-events': ['error', {
-                hoverInHandlers: ['onMouseOver'],
-                hoverOutHandlers: ['onMouseOut'],
+                hoverInHandlers: ['onMouseOver', 'onMouseEnter', 'onPointerOver', 'onPointerEnter'],
+                hoverOutHandlers: ['onMouseOut', 'onMouseLeave', 'onPointerOut', 'onPointerLeave'],
             }],
             'jsx-a11y/no-access-key': 'error',
             'jsx-a11y/no-aria-hidden-on-focusable': 'error',
@@ -70,9 +97,10 @@ export function jsxA11yConfig(): Linter.Config {
             'jsx-a11y/no-noninteractive-element-interactions': 'error',
             'jsx-a11y/no-noninteractive-element-to-interactive-role': 'error',
             'jsx-a11y/no-noninteractive-tabindex': 'error',
-            'jsx-a11y/no-onchange': 'error',
+            // Deprecated since eslint-plugin-jsx-a11y v6.5.0. The onBlur() handler is worse for accessibility.
+            'jsx-a11y/no-onchange': 'off',
             'jsx-a11y/no-redundant-roles': ['error', {
-                nav: ['navigation'],
+                nav: [],
             }],
             'jsx-a11y/no-static-element-interactions': 'error',
             'jsx-a11y/prefer-tag-over-role': 'error',
