@@ -6,320 +6,200 @@ The `link:https://github.com/jsx-eslint/eslint-plugin-react[eslint-plugin-react]
 
 == Supported Rules
 
-[cols="~,1,1,1"]
+[cols="~,1"]
 |===
-| Rule | Recommended | Fixed | Config
+| Rule | Config
 
 | `link:{eslint-react-rules}/boolean-prop-naming.md[react/boolean-prop-naming]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/button-has-type.md[react/button-has-type]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/checked-requires-onchange-or-readonly.md[react/checked-requires-onchange-or-readonly]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/default-props-match-prop-types.md[react/default-props-match-prop-types]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/destructuring-assignment.md[react/destructuring-assignment]`
-|
-|
 | Error
+2+| The fixer is not active, as it applies only to the `always` option with `destructureInSignature: 'always'`.
 
-| `link:{eslint-react-rules}/display-name.md[react/display-name]`
-|
-|
+| `link:{eslint-react-rules}/display-name.md[react/display-name]` [recommended]
 | Error
 
 | `link:{eslint-react-rules}/forbid-component-props.md[react/forbid-component-props]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/forbid-dom-props.md[react/forbid-dom-props]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/forbid-elements.md[react/forbid-elements]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/forbid-foreign-prop-types.md[react/forbid-foreign-prop-types]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/forbid-prop-types.md[react/forbid-prop-types]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/forward-ref-uses-ref.md[react/forward-ref-uses-ref]`
-|
-|
+| `link:{eslint-react-rules}/forward-ref-uses-ref.md[react/forward-ref-uses-ref]` [suggestions]
 | Error
 
-| `link:{eslint-react-rules}/function-component-definition.md[react/function-component-definition]`
-|
-|
+| `link:{eslint-react-rules}/function-component-definition.md[react/function-component-definition]` [fixable]
 | Warning
 
-| `link:{eslint-react-rules}/hook-use-state.md[react/hook-use-state]`
-|
-|
+| `link:{eslint-react-rules}/hook-use-state.md[react/hook-use-state]` [suggestions]
 | Error
 
 | `link:{eslint-react-rules}/iframe-missing-sandbox.md[react/iframe-missing-sandbox]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-access-state-in-setstate.md[react/no-access-state-in-setstate]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-adjacent-inline-elements.md[react/no-adjacent-inline-elements]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-array-index-key.md[react/no-array-index-key]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/no-arrow-function-lifecycle.md[react/no-arrow-function-lifecycle]`
-|
-| Yes
+| `link:{eslint-react-rules}/no-arrow-function-lifecycle.md[react/no-arrow-function-lifecycle]` [fixable]
 | Warning
 
-| `link:{eslint-react-rules}/no-children-prop.md[react/no-children-prop]`
-|
-|
+| `link:{eslint-react-rules}/no-children-prop.md[react/no-children-prop]` [recommended]
 | Error
 
 | `link:{eslint-react-rules}/no-danger.md[react/no-danger]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/no-danger-with-children.md[react/no-danger-with-children]`
-|
-|
+| `link:{eslint-react-rules}/no-danger-with-children.md[react/no-danger-with-children]` [recommended]
 | Error
 
-| `link:{eslint-react-rules}/no-deprecated.md[react/no-deprecated]`
-|
-|
+| `link:{eslint-react-rules}/no-deprecated.md[react/no-deprecated]` [recommended]
 | Error
 
 | `link:{eslint-react-rules}/no-did-mount-set-state.md[react/no-did-mount-set-state]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-did-update-set-state.md[react/no-did-update-set-state]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/no-direct-mutation-state.md[react/no-direct-mutation-state]`
-|
-|
+| `link:{eslint-react-rules}/no-direct-mutation-state.md[react/no-direct-mutation-state]` [recommended]
 | Error
 
-| `link:{eslint-react-rules}/no-find-dom-node.md[react/no-find-dom-node]`
-|
-|
+| `link:{eslint-react-rules}/no-find-dom-node.md[react/no-find-dom-node]` [recommended]
 | Error
 
-| `link:{eslint-react-rules}/no-invalid-html-attribute.md[react/no-invalid-html-attribute]`
-|
-| Yes
-| Warning
+| `link:{eslint-react-rules}/no-invalid-html-attribute.md[react/no-invalid-html-attribute]` [suggestions]
+| Error
 
-| `link:{eslint-react-rules}/no-is-mounted.md[react/no-is-mounted]`
-|
-|
+| `link:{eslint-react-rules}/no-is-mounted.md[react/no-is-mounted]` [recommended]
 | Error
 
 | `link:{eslint-react-rules}/no-multi-comp.md[react/no-multi-comp]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-namespace.md[react/no-namespace]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-object-type-as-default-prop.md[react/no-object-type-as-default-prop]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-redundant-should-component-update.md[react/no-redundant-should-component-update]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/no-render-return-value.md[react/no-render-return-value]`
-|
-|
+| `link:{eslint-react-rules}/no-render-return-value.md[react/no-render-return-value]` [recommended]
 | Error
 
 | `link:{eslint-react-rules}/no-set-state.md[react/no-set-state]`
-|
-|
 | Off
 
-| `link:{eslint-react-rules}/no-string-refs.md[react/no-string-refs]`
-|
-|
+| `link:{eslint-react-rules}/no-string-refs.md[react/no-string-refs]` [recommended]
 | Error
 
 | `link:{eslint-react-rules}/no-this-in-sfc.md[react/no-this-in-sfc]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-typos.md[react/no-typos]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/no-unescaped-entities.md[react/no-unescaped-entities]`
-|
-|
+| `link:{eslint-react-rules}/no-unescaped-entities.md[react/no-unescaped-entities]` [recommended] [suggestions]
 | Error
 
-| `link:{eslint-react-rules}/no-unknown-property.md[react/no-unknown-property]`
-|
-|
+| `link:{eslint-react-rules}/no-unknown-property.md[react/no-unknown-property]` [recommended] [fixable]
 | Warning
 
 | `link:{eslint-react-rules}/no-unsafe.md[react/no-unsafe]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-unstable-nested-components.md[react/no-unstable-nested-components]`
-|
-|
+| Error
+
+| `link:{eslint-react-rules}/no-unused-class-component-methods.md[react/no-unused-class-component-methods]`
 | Error
 
 | `link:{eslint-react-rules}/no-unused-prop-types.md[react/no-unused-prop-types]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-unused-state.md[react/no-unused-state]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/no-will-update-set-state.md[react/no-will-update-set-state]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/prefer-es6-class.md[react/prefer-es6-class]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/prefer-exact-props.md[react/prefer-exact-props]`
-|
-|
 | Off
-4+| This rule should be enabled if you use `link:https://reactjs.org/docs/typechecking-with-proptypes.html[PropTypes]`
+2+| This rule should be enabled if you use `link:https://reactjs.org/docs/typechecking-with-proptypes.html[PropTypes]`
 
-| `link:{eslint-react-rules}/prefer-read-only-props.md[react/prefer-read-only-props]`
-|
-|
+| `link:{eslint-react-rules}/prefer-read-only-props.md[react/prefer-read-only-props]` [fixable]
 | Warning
 
 | `link:{eslint-react-rules}/prefer-stateless-function.md[react/prefer-stateless-function]`
-|
-|
 | Off
 
-| `link:{eslint-react-rules}/prop-types.md[react/prop-types]`
-|
-|
+| `link:{eslint-react-rules}/prop-types.md[react/prop-types]` [recommended]
 | Error
 
-| `link:{eslint-react-rules}/react-in-jsx-scope.md[react/react-in-jsx-scope]`
-|
-|
+| `link:{eslint-react-rules}/react-in-jsx-scope.md[react/react-in-jsx-scope]` [recommended]
 | Error
 
 | `link:{eslint-react-rules}/require-default-props.md[react/require-default-props]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/require-optimization.md[react/require-optimization]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/require-render-return.md[react/require-render-return]`
-|
-|
+| `link:{eslint-react-rules}/require-render-return.md[react/require-render-return]` [recommended]
 | Error
 
-| `link:{eslint-react-rules}/self-closing-comp.md[react/self-closing-comp]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/self-closing-comp.md[react/self-closing-comp]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-self-closing-comp.
+2+| Use https://eslint.style/rules/jsx/jsx-self-closing-comp.
 
 | `link:{eslint-react-rules}/sort-comp.md[react/sort-comp]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/sort-default-props.md[react/sort-default-props]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/sort-prop-types.md[react/sort-prop-types]`
-|
-|
-| Error
+| `link:{eslint-react-rules}/sort-prop-types.md[react/sort-prop-types]` [fixable]
+| Warning
 
 | `link:{eslint-react-rules}/state-in-constructor.md[react/state-in-constructor]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/static-property-placement.md[react/static-property-placement]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/style-prop-object.md[react/style-prop-object]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/void-dom-elements-no-children.md[react/void-dom-elements-no-children]`
-|
-|
 | Error
 
 |===
@@ -327,227 +207,148 @@ The `link:https://github.com/jsx-eslint/eslint-plugin-react[eslint-plugin-react]
 
 == JSX-specific rules
 
-[cols="~,1,1,1"]
+[cols="~,1"]
 |===
-| Rule | Recommended | Fixed | Config
+| Rule | Config
 
-| `link:{eslint-react-rules}/jsx-boolean-value.md[react/jsx-boolean-value]`
-|
-|
+| `link:{eslint-react-rules}/jsx-boolean-value.md[react/jsx-boolean-value]` [fixable]
 | Warning
 
 | `link:{eslint-react-rules}/jsx-child-element-spacing.md[react/jsx-child-element-spacing]`
-|
-| Deprecated
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-child-element-spacing.
+2+| Use https://eslint.style/rules/jsx/jsx-child-element-spacing.
 
-| `link:{eslint-react-rules}/jsx-closing-bracket-location.md[react/jsx-closing-bracket-location]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-closing-bracket-location.md[react/jsx-closing-bracket-location]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-closing-bracket-location.
+2+| Use https://eslint.style/rules/jsx/jsx-closing-bracket-location.
 
-| `link:{eslint-react-rules}/jsx-closing-tag-location.md[react/jsx-closing-tag-location]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-closing-tag-location.md[react/jsx-closing-tag-location]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-closing-tag-location.
+2+| Use https://eslint.style/rules/jsx/jsx-closing-tag-location.
 
-| `link:{eslint-react-rules}/jsx-curly-brace-presence.md[react/jsx-curly-brace-presence]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-curly-brace-presence.md[react/jsx-curly-brace-presence]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-curly-brace-presence.
+2+| Use https://eslint.style/rules/jsx/jsx-curly-brace-presence.
 
-| `link:{eslint-react-rules}/jsx-curly-newline.md[react/jsx-curly-newline]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-curly-newline.md[react/jsx-curly-newline]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-curly-newline.
+2+| Use https://eslint.style/rules/jsx/jsx-curly-newline.
 
-| `link:{eslint-react-rules}/jsx-curly-spacing.md[react/jsx-curly-spacing]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-curly-spacing.md[react/jsx-curly-spacing]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-curly-spacing.
+2+| Use https://eslint.style/rules/jsx/jsx-curly-spacing.
 
-| `link:{eslint-react-rules}/jsx-equals-spacing.md[react/jsx-equals-spacing]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-equals-spacing.md[react/jsx-equals-spacing]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-equals-spacing.
+2+| Use https://eslint.style/rules/jsx/jsx-equals-spacing.
 
 | `link:{eslint-react-rules}/jsx-filename-extension.md[react/jsx-filename-extension]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/jsx-first-prop-new-line.md[react/jsx-first-prop-new-line]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-first-prop-new-line.md[react/jsx-first-prop-new-line]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-first-prop-new-line.
+2+| Use https://eslint.style/rules/jsx/jsx-first-prop-new-line.
 
-| `link:{eslint-react-rules}/jsx-fragments.md[react/jsx-fragments]`
-|
-|
+| `link:{eslint-react-rules}/jsx-fragments.md[react/jsx-fragments]` [fixable]
 | Warning
 
 | `link:{eslint-react-rules}/jsx-handler-names.md[react/jsx-handler-names]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/jsx-indent.md[react/jsx-indent]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-indent.md[react/jsx-indent]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/indent with the `jsx` option.
+2+| Use https://eslint.style/rules/indent with the `jsx` option.
 
-| `link:{eslint-react-rules}/jsx-indent-props.md[react/jsx-indent-props]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-indent-props.md[react/jsx-indent-props]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-indent-props.
+2+| Use https://eslint.style/rules/jsx/jsx-indent-props.
 
-| `link:{eslint-react-rules}/jsx-key.md[react/jsx-key]`
-|
-|
+| `link:{eslint-react-rules}/jsx-key.md[react/jsx-key]` [recommended]
 | Error
 
 | `link:{eslint-react-rules}/jsx-max-depth.md[react/jsx-max-depth]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/jsx-max-props-per-line.md[react/jsx-max-props-per-line]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-max-props-per-line.md[react/jsx-max-props-per-line]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-max-props-per-line.
+2+| Use https://eslint.style/rules/jsx/jsx-max-props-per-line.
 
-| `link:{eslint-react-rules}/jsx-newline.md[react/jsx-newline]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-newline.md[react/jsx-newline]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-newline.
+2+| Use https://eslint.style/rules/jsx/jsx-newline.
 
 | `link:{eslint-react-rules}/jsx-no-bind.md[react/jsx-no-bind]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/jsx-no-comment-textnodes.md[react/jsx-no-comment-textnodes]`
-|
-|
+| `link:{eslint-react-rules}/jsx-no-comment-textnodes.md[react/jsx-no-comment-textnodes]` [recommended]
 | Error
 
 | `link:{eslint-react-rules}/jsx-no-constructed-context-values.md[react/jsx-no-constructed-context-values]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/jsx-no-duplicate-props.md[react/jsx-no-duplicate-props]`
-|
-|
+| `link:{eslint-react-rules}/jsx-no-duplicate-props.md[react/jsx-no-duplicate-props]` [recommended]
 | Error
 
-| `link:{eslint-react-rules}/jsx-no-leaked-render.md[react/jsx-no-leaked-render]`
-|
-| Yes
+| `link:{eslint-react-rules}/jsx-no-leaked-render.md[react/jsx-no-leaked-render]` [fixable]
 | Warning
 
 | `link:{eslint-react-rules}/jsx-no-literals.md[react/jsx-no-literals]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/jsx-props-no-spread-multi.md[react/jsx-props-no-spread-multi]`
-|
-|
 | Error
 
 | `link:{eslint-react-rules}/jsx-no-script-url.md[react/jsx-no-script-url]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/jsx-no-target-blank.md[react/jsx-no-target-blank]`
-|
-|
+| `link:{eslint-react-rules}/jsx-no-target-blank.md[react/jsx-no-target-blank]` [recommended] [fixable]
 | Warning
 
-| `link:{eslint-react-rules}/jsx-no-undef.md[react/jsx-no-undef]`
-|
-|
+| `link:{eslint-react-rules}/jsx-no-undef.md[react/jsx-no-undef]` [recommended]
 | Error
 
-| `link:{eslint-react-rules}/jsx-no-useless-fragment.md[react/jsx-no-useless-fragment]`
-|
-|
+| `link:{eslint-react-rules}/jsx-no-useless-fragment.md[react/jsx-no-useless-fragment]` [fixable]
 | Warning
 
-| `link:{eslint-react-rules}/jsx-one-expression-per-line.md[react/jsx-one-expression-per-line]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-one-expression-per-line.md[react/jsx-one-expression-per-line]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-one-expression-per-line.
+2+| Use https://eslint.style/rules/jsx/jsx-one-expression-per-line.
 
 | `link:{eslint-react-rules}/jsx-pascal-case.md[react/jsx-pascal-case]`
-|
-|
-| Error
-
-| `link:{eslint-react-rules}/jsx-props-no-multi-spaces.md[react/jsx-props-no-multi-spaces]`
-|
-| Deprecated
 | Off
-4+| Use https://eslint.style/rules/no-multi-spaces.
+2+| Use https://eslint.style/rules/jsx/jsx-pascal-case.
+
+| `link:{eslint-react-rules}/jsx-props-no-multi-spaces.md[react/jsx-props-no-multi-spaces]` [fixable]
+| Off
+2+| Use https://eslint.style/rules/no-multi-spaces.
 
 | `link:{eslint-react-rules}/jsx-props-no-spreading.md[react/jsx-props-no-spreading]`
-|
-|
 | Error
 
-| `link:{eslint-react-rules}/jsx-sort-default-props.md[react/jsx-sort-default-props]`
-|
-|
+| `link:{eslint-react-rules}/jsx-sort-default-props.md[react/jsx-sort-default-props]` [deprecated]
 | Off
-4+| Deprecated since eslint-plugin-react v7.32.0. Use `react/sort-default-props`.
+2+| Deprecated since eslint-plugin-react v7.32.0. Use `react/sort-default-props`.
 
-| `link:{eslint-react-rules}/jsx-sort-props.md[react/jsx-sort-props]`
-|
-| Yes
+| `link:{eslint-react-rules}/jsx-sort-props.md[react/jsx-sort-props]` [fixable]
 | Warning
-4+| Replaces `@stylistic/jsx-sort-props`, which `@stylistic/eslint-plugin` v6.0.0 removed.
+2+| Replaces `@stylistic/jsx-sort-props`, which `@stylistic/eslint-plugin` v6.0.0 removed.
 
-| `link:{eslint-react-rules}/jsx-space-before-closing.md[react/jsx-space-before-closing]`
-|
-|
+| `link:{eslint-react-rules}/jsx-space-before-closing.md[react/jsx-space-before-closing]` [deprecated] [fixable]
 | Off
-4+| Deprecated since eslint-plugin-react v7.0.0. Use `react/jsx-tag-spacing`.
+2+| Deprecated since eslint-plugin-react v7.0.0. Use `react/jsx-tag-spacing`.
 
-| `link:{eslint-react-rules}/jsx-tag-spacing.md[react/jsx-tag-spacing]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-tag-spacing.md[react/jsx-tag-spacing]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-tag-spacing.
+2+| Use https://eslint.style/rules/jsx/jsx-tag-spacing.
 
-| `link:{eslint-react-rules}/jsx-uses-react.md[react/jsx-uses-react]`
-|
-|
+| `link:{eslint-react-rules}/jsx-uses-react.md[react/jsx-uses-react]` [recommended]
 | Error
 
-| `link:{eslint-react-rules}/jsx-uses-vars.md[react/jsx-uses-vars]`
-|
-|
+| `link:{eslint-react-rules}/jsx-uses-vars.md[react/jsx-uses-vars]` [recommended]
 | Error
 
-| `link:{eslint-react-rules}/jsx-wrap-multilines.md[react/jsx-wrap-multilines]`
-|
-| Deprecated
+| `link:{eslint-react-rules}/jsx-wrap-multilines.md[react/jsx-wrap-multilines]` [fixable]
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-wrap-multilines.
+2+| Use https://eslint.style/rules/jsx/jsx-wrap-multilines.
 
 |===

@@ -1,5 +1,8 @@
 export const reactJsxRules: Record<string, unknown> = {
-    'react/jsx-boolean-value': ['warn', 'always'],
+    'react/jsx-boolean-value': ['warn', 'always', {
+        never: [],
+        assumeUndefinedIsFalse: false,
+    }],
     // Deprecated. Use https://eslint.style/rules/jsx/jsx-child-element-spacing.
     'react/jsx-child-element-spacing': 'off',
     // Deprecated. Use https://eslint.style/rules/jsx/jsx-closing-bracket-location.
@@ -60,6 +63,7 @@ export const reactJsxRules: Record<string, unknown> = {
     'react/jsx-no-leaked-render': ['warn', {
         validStrategies: ['ternary'],
     }],
+    // String literals are allowed: moving all strings out of JSX is an internationalization policy of a project.
     'react/jsx-no-literals': ['error', {
         noStrings: false,
         allowedStrings: [],
@@ -68,7 +72,7 @@ export const reactJsxRules: Record<string, unknown> = {
     }],
     'react/jsx-props-no-spread-multi': 'error',
     'react/jsx-no-script-url': ['error', {
-        includeFromSettings: false,
+        includeFromSettings: true,
     }],
     'react/jsx-no-target-blank': ['warn', {
         allowReferrer: false,
@@ -80,6 +84,7 @@ export const reactJsxRules: Record<string, unknown> = {
     'react/jsx-no-undef': ['error', {
         allowGlobals: false,
     }],
+    // Allows a fragment that returns an expression as an element (<>{value}</>).
     'react/jsx-no-useless-fragment': ['warn', {
         allowExpressions: true,
     }],

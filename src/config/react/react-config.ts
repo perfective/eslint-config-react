@@ -34,23 +34,35 @@ export function reactConfig(): Linter.Config {
                 submit: true,
                 reset: true,
             }],
-            'react/checked-requires-onchange-or-readonly': 'error',
+            'react/checked-requires-onchange-or-readonly': ['error', {
+                ignoreMissingProperties: false,
+                ignoreExclusiveCheckedAttribute: false,
+            }],
             // TODO: This rule does not seem to work with TypeScript
-            'react/default-props-match-prop-types': 'error',
-            'react/destructuring-assignment': ['error', 'never'],
+            'react/default-props-match-prop-types': ['error', {
+                allowRequiredDefaults: false,
+            }],
+            'react/destructuring-assignment': ['error', 'never', {
+                ignoreClassFields: false,
+                destructureInSignature: 'ignore',
+            }],
             // This rules is used for "createReactClass", which is used without ES6.
             'react/display-name': ['error', {
                 checkContextObjects: true,
                 ignoreTranspilerName: false,
             }],
-            'react/forbid-component-props': 'error',
+            'react/forbid-component-props': ['error', {
+                forbid: ['className', 'style'],
+            }],
             'react/forbid-dom-props': ['error', {
                 forbid: [],
             }],
             'react/forbid-elements': ['error', {
                 forbid: [],
             }],
-            'react/forbid-foreign-prop-types': 'error',
+            'react/forbid-foreign-prop-types': ['error', {
+                allowInPropTypes: false,
+            }],
             'react/forbid-prop-types': ['error', {
                 forbid: ['any', 'array', 'object'],
                 checkContextTypes: true,
@@ -73,14 +85,16 @@ export function reactConfig(): Linter.Config {
             'react/no-children-prop': ['error', {
                 allowFunctions: false,
             }],
-            'react/no-danger': 'error',
+            'react/no-danger': ['error', {
+                customComponentNames: [],
+            }],
             'react/no-danger-with-children': 'error',
             'react/no-deprecated': 'error',
             'react/no-did-mount-set-state': ['error', 'disallow-in-func'],
             'react/no-did-update-set-state': ['error', 'disallow-in-func'],
             'react/no-direct-mutation-state': 'error',
             'react/no-find-dom-node': 'error',
-            'react/no-invalid-html-attribute': 'warn',
+            'react/no-invalid-html-attribute': ['error', ['rel']],
             'react/no-is-mounted': 'error',
             'react/no-multi-comp': ['error', {
                 ignoreStateless: false,
@@ -97,18 +111,25 @@ export function reactConfig(): Linter.Config {
             'react/no-this-in-sfc': 'error',
             'react/no-typos': 'error',
             'react/no-unescaped-entities': ['error', {
-                forbid: ['>', '}'],
+                forbid: ['>', '"', '\'', '}'],
             }],
             'react/no-unknown-property': ['warn', {
                 ignore: [],
                 requireDataLowercase: true,
             }],
-            'react/no-unsafe': 'error',
+            'react/no-unsafe': ['error', {
+                checkAliases: true,
+            }],
             'react/no-unstable-nested-components': ['error', {
                 allowAsProps: false,
             }],
+            'react/no-unused-class-component-methods': 'error',
             // See: https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/no-unused-prop-types.md#known-issueslimitations
-            'react/no-unused-prop-types': 'error',
+            'react/no-unused-prop-types': ['error', {
+                ignore: [],
+                customValidators: [],
+                skipShapeProps: false,
+            }],
             'react/no-unused-state': 'error',
             'react/no-will-update-set-state': ['error', 'disallow-in-func'],
             'react/prefer-es6-class': ['error', 'always'],
@@ -118,15 +139,24 @@ export function reactConfig(): Linter.Config {
             'react/prefer-read-only-props': 'warn',
             // TBD: consider using this rule
             'react/prefer-stateless-function': 'off',
-            'react/prop-types': 'error',
+            'react/prop-types': ['error', {
+                ignore: [],
+                customValidators: [],
+                skipUndeclared: false,
+            }],
             'react/react-in-jsx-scope': 'error',
-            'react/require-default-props': 'error',
+            'react/require-default-props': ['error', {
+                forbidDefaultForRequired: true,
+                classes: 'defaultProps',
+                // React 19 removed defaultProps for function components.
+                functions: 'defaultArguments',
+            }],
             'react/require-optimization': ['error', {
                 allowDecorators: [],
             }],
             'react/require-render-return': 'error',
             // Deprecated. Use https://eslint.style/rules/jsx/jsx-self-closing-comp.
-            'react/self-closing-comp': ['warn', {
+            'react/self-closing-comp': ['off', {
                 component: true,
                 html: true,
             }],
@@ -171,7 +201,7 @@ export function reactConfig(): Linter.Config {
             'react/sort-default-props': ['error', {
                 ignoreCase: false,
             }],
-            'react/sort-prop-types': ['error', {
+            'react/sort-prop-types': ['warn', {
                 ignoreCase: false,
                 callbacksLast: true,
                 requiredFirst: true,
@@ -182,7 +212,9 @@ export function reactConfig(): Linter.Config {
             'react/state-in-constructor': ['error', 'always'],
             // TODO: This rule does not seem to work with TypeScript
             'react/static-property-placement': ['error', 'static public field'],
-            'react/style-prop-object': 'error',
+            'react/style-prop-object': ['error', {
+                allow: [],
+            }],
             'react/void-dom-elements-no-children': 'error',
         },
     };
