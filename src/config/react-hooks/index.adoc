@@ -28,8 +28,10 @@ enforces the React https://reactjs.org/docs/hooks-rules.html[Rules of Hooks].
 
 | `react-hooks/component-hook-factories`
 |
-|
+| Deprecated
 | Error
+4+| Deprecated since eslint-plugin-react-hooks v7.1.0.
+The rule is a no-op without a replacement.
 
 | `react-hooks/config`
 |

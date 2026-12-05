@@ -14,6 +14,7 @@ export function reactHooksConfig(): Linter.Config {
             'react-hooks/exhaustive-deps': 'error',
             // Compiler hooks
             // React Compiler rules
+            // Deprecated since eslint-plugin-react-hooks v7.1.0. The rule is a no-op without a replacement.
             'react-hooks/component-hook-factories': 'error',
             'react-hooks/config': 'error',
             'react-hooks/error-boundaries': 'error',
