@@ -37,6 +37,10 @@ export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Lint
                     ],
                     jsx: 4,
                 }],
+                // Conflicts with `react/jsx-boolean-value`, which requires explicit `true` values
+                '@stylistic/jsx-shorthand-boolean': 'off',
+                // Conflicts with `react/jsx-fragments`, which requires the `React.Fragment` element
+                '@stylistic/jsx-shorthand-fragment': 'off',
                 'unicorn/name-replacements': ['warn', unicornPreventAbbreviations()],
             },
         },
