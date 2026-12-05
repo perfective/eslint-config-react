@@ -1,105 +1,122 @@
 = `react-hooks`
+:eslint-react-hooks-rules: https://react.dev/reference/eslint-plugin-react-hooks/lints
 
 The `link:https://www.npmjs.com/package/eslint-plugin-react-hooks[eslint-plugin-react-hooks]`
-enforces the React https://reactjs.org/docs/hooks-rules.html[Rules of Hooks].
+enforces the React https://react.dev/reference/rules/rules-of-hooks[Rules of Hooks].
 
-[cols="~,1,1,1"]
+[cols="~,1"]
 |===
-| Rule | Recommended | Fixed | Config
+| Rule | Config
 
-| `react-hooks/rules-of-hooks`
-| Yes
-|
+| `link:{eslint-react-hooks-rules}/exhaustive-deps[react-hooks/exhaustive-deps]` [recommended] [suggestions]
 | Error
+2+| Requires an explicit dependency array for each effect.
+The fixer is opt-in and is not enabled, as it can cause infinite loops.
 
-| `react-hooks/exhaustive-deps`
-| Yes
-|
+| `link:{eslint-react-hooks-rules}/rules-of-hooks[react-hooks/rules-of-hooks]` [recommended]
 | Error
 
 |===
 
-== React compiler rules
+== React Compiler rules
 
-[cols="~,1,1,1"]
+The React Compiler rules report the code that React Compiler cannot optimize.
+Their metadata marks them as fixable, but they only give suggestions,
+so they are errors.
+
+[cols="~,1"]
 |===
-| Rule | Recommended | Fixed | Config
+| Rule | Config
 
-
-| `react-hooks/component-hook-factories`
-|
-| Deprecated
-| Error
-4+| Deprecated since eslint-plugin-react-hooks v7.1.1. The rule is a no-op.
-
-| `react-hooks/config`
-|
-|
+| `link:{eslint-react-hooks-rules}/capitalized-calls[react-hooks/capitalized-calls]` [suggestions]
 | Error
 
-| `react-hooks/error-boundaries`
-|
-|
+| `link:{eslint-react-hooks-rules}/component-hook-factories[react-hooks/component-hook-factories]` [deprecated]
+| Off
+2+| Deprecated since eslint-plugin-react-hooks v7.1.1. The rule is a no-op.
+
+| `link:{eslint-react-hooks-rules}/config[react-hooks/config]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/gating`
-|
-|
+| `link:{eslint-react-hooks-rules}/error-boundaries[react-hooks/error-boundaries]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/globals`
-|
-|
+| `link:{eslint-react-hooks-rules}/exhaustive-effect-dependencies[react-hooks/exhaustive-effect-dependencies]` [suggestions]
+| Off
+2+| Duplicates `react-hooks/exhaustive-deps` for the effect hooks.
+
+| `link:{eslint-react-hooks-rules}/fbt[react-hooks/fbt]` [suggestions]
+| Off
+2+| This rule is for the https://facebook.github.io/fbt/[fbt] internationalization framework.
+
+| `link:{eslint-react-hooks-rules}/gating[react-hooks/gating]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/immutability`
-|
-|
+| `link:{eslint-react-hooks-rules}/globals[react-hooks/globals]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/incompatible-library`
-|
-|
+| `link:{eslint-react-hooks-rules}/hooks[react-hooks/hooks]` [suggestions]
+| Off
+2+| Duplicates `react-hooks/rules-of-hooks`.
+
+| `link:{eslint-react-hooks-rules}/immutability[react-hooks/immutability]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/preserve-manual-memoization`
-|
-|
+| `link:{eslint-react-hooks-rules}/incompatible-library[react-hooks/incompatible-library]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/purity`
-|
-|
+| `link:{eslint-react-hooks-rules}/invariant[react-hooks/invariant]` [suggestions]
+| Off
+2+| Reports the internal errors of React Compiler.
+
+| `link:{eslint-react-hooks-rules}/memo-dependencies[react-hooks/memo-dependencies]` [suggestions]
+| Off
+2+| Duplicates `react-hooks/exhaustive-deps` for `useMemo()` and `useCallback()`.
+
+| `link:{eslint-react-hooks-rules}/memoized-effect-dependencies[react-hooks/memoized-effect-dependencies]` [suggestions]
+| Off
+2+| Without React Compiler, it requires `useMemo()` or `useCallback()` for each object or function dependency.
+
+| `link:{eslint-react-hooks-rules}/no-deriving-state-in-effects[react-hooks/no-deriving-state-in-effects]` [suggestions]
 | Error
 
-| `react-hooks/refs`
-|
-|
+| `link:{eslint-react-hooks-rules}/preserve-manual-memoization[react-hooks/preserve-manual-memoization]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/set-state-in-effect`
-|
-|
+| `link:{eslint-react-hooks-rules}/purity[react-hooks/purity]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/set-state-in-render`
-|
-|
+| `link:{eslint-react-hooks-rules}/refs[react-hooks/refs]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/static-components`
-|
-|
+| `link:{eslint-react-hooks-rules}/rule-suppression[react-hooks/rule-suppression]` [suggestions]
+| Off
+2+| Without React Compiler, suppressions of `react-hooks/exhaustive-deps` are common.
+
+| `link:{eslint-react-hooks-rules}/set-state-in-effect[react-hooks/set-state-in-effect]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/unsupported-syntax`
-|
-|
+| `link:{eslint-react-hooks-rules}/set-state-in-render[react-hooks/set-state-in-render]` [recommended] [suggestions]
 | Error
 
-| `react-hooks/use-memo`
-|
-|
+| `link:{eslint-react-hooks-rules}/static-components[react-hooks/static-components]` [recommended] [suggestions]
+| Error
+
+| `link:{eslint-react-hooks-rules}/syntax[react-hooks/syntax]` [suggestions]
+| Off
+2+| The parser reports invalid syntax.
+
+| `link:{eslint-react-hooks-rules}/todo[react-hooks/todo]` [suggestions]
+| Off
+2+| Reports the syntax that React Compiler does not support yet.
+
+| `link:{eslint-react-hooks-rules}/unsupported-syntax[react-hooks/unsupported-syntax]` [recommended] [suggestions]
+| Error
+
+| `link:{eslint-react-hooks-rules}/use-memo[react-hooks/use-memo]` [recommended] [suggestions]
+| Error
+
+| `link:{eslint-react-hooks-rules}/void-use-memo[react-hooks/void-use-memo]` [recommended-latest] [suggestions]
 | Error
 
 |===
