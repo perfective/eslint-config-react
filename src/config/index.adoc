@@ -6,39 +6,45 @@ include::react-hooks/index.adoc[leveloffset=+1]
 include::react-perf/index.adoc[leveloffset=+1]
 
 == `@perfective/eslint-config`
+:stylistic-rules: https://eslint.style/rules
+:ts-eslint-rules: https://typescript-eslint.io/rules
+:eslint-unicorn-rules: https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules
+:eslint-testing-library-rules: https://github.com/testing-library/eslint-plugin-testing-library/blob/main/docs/rules
 
 Changes added to the `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
 for compatibility with React.
 
-[cols="~,1,1,1"]
+[cols="~,1"]
 |===
-| Rule | Recommended | Fixed | Config
+| Rule | Config
 
-| `@stylistic/indent`
-|
-|
+| `link:{stylistic-rules}/indent[@stylistic/indent]` [recommended] [fixable]
 | Warning
+2+| Sets the `jsx` option to `4`.
 
-| `@stylistic/jsx-shorthand-boolean`
-|
-|
+| `link:{stylistic-rules}/jsx-shorthand-boolean[@stylistic/jsx-shorthand-boolean]` [fixable]
 | Off
-4+| Conflicts with `react/jsx-boolean-value`.
+2+| Conflicts with `react/jsx-boolean-value`.
 
-| `@stylistic/jsx-shorthand-fragment`
-|
-|
+| `link:{stylistic-rules}/jsx-shorthand-fragment[@stylistic/jsx-shorthand-fragment]` [fixable]
 | Off
-4+| Conflicts with `react/jsx-fragments`.
+2+| Conflicts with `react/jsx-fragments`.
 
-| `@typescript-eslint/naming-convention`
-|
-|
+| `link:{ts-eslint-rules}/naming-convention/[@typescript-eslint/naming-convention]`
 | Error
+2+| Allows `StrictPascalCase` names for components and contexts.
 
-| `unicorn/name-replacements`
-|
-|
+| `link:https://github.com/TristonJ/eslint-plugin-prefer-arrow#configuration[prefer-arrow/prefer-arrow-functions]` [fixable]
+| Off
+2+| Conflicts with `func-style` inside functional components.
+
+| `link:{eslint-testing-library-rules}/no-unnecessary-act.md[testing-library/no-unnecessary-act]`
+| Error
+2+| Enabled in the `@perfective/eslint-config-react/testing-library` config,
+as the `act()` function is available only in `@testing-library/react`.
+
+| `link:{eslint-unicorn-rules}/name-replacements.md[unicorn/name-replacements]` [recommended] [fixable]
 | Warning
+2+| Allows the `prop`, `props`, `ref`, and `refs` abbreviations.
 
 |===
