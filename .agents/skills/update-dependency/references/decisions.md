@@ -16,15 +16,25 @@ Every update commit with new rules enabled all of them
 - Severity follows fixability:
   `'warn'` when the rule has an autofix (`meta.fixable`),
   `'error'` when it does not (suggestions do not count as a fix).
+  Mark a rule with suggestions `[suggestions]` in `index.adoc`.
   History: `react/jsx-no-leaked-render` was enabled as a warning (`b2d7fc3`);
   the `react-hooks` v7 rules were enabled as errors (`0f27136`).
 - A fixer counts only when it is active with the configured options.
   Check the rule's `meta.schema`, its defaults, and its docs before changing the severity.
+  When the fixer is not active, the `index.adoc` row has no `[fixable]` note,
+  and a `2+|` comment row says why the fixer is not active
+  (history: `react/destructuring-assignment`, `react-hooks/exhaustive-deps`).
+  The React Compiler rules of `react-hooks` set `meta.fixable`, but only give suggestions:
+  they are errors with the `[suggestions]` note.
+  A rule whose fix covers only some cases is partially fixable and may be either severity;
+  mark it `[partially fixable]` (instead of `[fixable]`) in `index.adoc`.
 - Write every option explicitly, including the options left at their default values,
   so the configuration shows the full behavior
   and a change in the plugin's defaults does not change the configuration silently.
 - Start with the strictest value of every option,
   even when it is not the default or the value the plugin recommends.
+  This applies to the options of configured rules too
+  (history: `react/no-unsafe` `checkAliases`, `react-hooks/exhaustive-deps` `requireExplicitEffectDeps`).
   Relax an option only for a stated reason, in a comment above it.
 - Disable a new rule (`'off'` with a comment explaining why) when:
     - it duplicates a rule that is already enabled, in this config or in `@perfective/eslint-config`;
@@ -48,11 +58,12 @@ Every update commit with new rules enabled all of them
 ## Deprecated rules
 
 Follow "Rule configuration conventions" in `AGENTS.md`:
-comment a deprecated rule and keep its configuration, except in the cases below.
+turn a deprecated rule `'off'`, also when it has no replacement, and keep its options.
 
-- Add a comment above the rule, for example
+- Add a comment above the rule with the version and the replacement or the reason, for example
   `// Deprecated since eslint-plugin-react v7.32.0. Use `react/sort-default-props`.`
-  (history: `4afead5`, `src/config/react/jsx.ts`).
+  (history: `4afead5`, `src/config/react/jsx.ts`;
+  `jsx-a11y/accessible-emoji` and `jsx-a11y/no-onchange` have no replacement).
 - A rule deprecated in favor of a `@stylistic` rule is `'off'`,
   with the comment `// Deprecated. Use https://eslint.style/rules/jsx/<rule>.`,
   because the base config enables the `@stylistic` replacement
@@ -61,8 +72,10 @@ comment a deprecated rule and keep its configuration, except in the cases below.
   with options that report the same code,
   and turn the deprecated rule `'off'`, so the same code is not reported twice
   (history: `4afead5` enabled `react/sort-default-props` and disabled `react/jsx-sort-default-props`).
-- Mark the `index.adoc` row as deprecated (`Deprecated` in the `Fixed` column, `Off` in the `Config` column,
-  and a `4+|` comment row with the replacement), and update the replacement's row.
+- Mark the `index.adoc` row as deprecated
+  (the `[deprecated]` note instead of the preset, the "Off" severity,
+  and a `2+|` comment row with the replacement),
+  and update the replacement's row.
 - When the replacement cannot reproduce the deprecated rule's options,
   or belongs to a plugin this config does not require, report it as **NEEDS HUMAN**.
 - List both changes in the commit body,

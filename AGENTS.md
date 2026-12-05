@@ -372,7 +372,20 @@ The maintainer must examine each of these changes.
       Shared globs (`javascriptFiles`, `typescriptFiles`, `jestFiles`, `Glob`)
       come from `@perfective/eslint-config`; reuse them.
     - `react/jsx.ts` splits the `react/jsx-*` rules out of `react/react-config.ts`.
-    - `index.adoc` documents every rule of the plugin in a table (`Rule | Recommended | Fixed | Config`).
+    - `index.adoc` documents every rule of the plugin in a two-column table (`Rule | Config`),
+      in the format of `@perfective/eslint-config`.
+      The Rule cell is the rule link followed by notes in square brackets:
+      the plugin preset that enables the rule (`[recommended]`; none for a deprecated rule),
+      then `[deprecated]`, `[fixable]` or `[partially fixable]`, and `[suggestions]`
+      (for example, `` `link:...[rule]` [recommended] [fixable] ``).
+      `[deprecated]` follows `meta.deprecated`, and `[suggestions]` follows `meta.hasSuggestions`.
+      `[fixable]` means that the autofix is active with the configured options,
+      so a `[fixable]` rule is a warning.
+      A rule that only gives suggestions has `[suggestions]` and not `[fixable]`,
+      also when its `meta.fixable` is set (the React Compiler rules of `react-hooks`), and it is an error.
+      Config is the severity (`Error`, `Warning`, or `Off`),
+      followed by an optional `2+|` comment row
+      (for example, the replacement of a deprecated rule, or why a fixer is not active).
       `src/config/index.adoc` gathers these (plus the overridden base rules) into `src/index.adoc`,
       and gulp/asciidoctor renders it into `dist/docs.html`.
     - `eslint-plugin-*.d.ts` are hand-written module declarations for plugins that ship no types
@@ -406,14 +419,17 @@ The maintainer must examine each of these changes.
 
 - **Severity:** fixable rules are `'warn'`; rules that must be fixed by hand are `'error'`.
   When a plugin adds a fixer to a rule, the rule's severity changes to `'warn'`.
+  Suggestions are not fixes: a rule that only gives suggestions is `'error'`.
 - Every rule a plugin provides is listed explicitly, in alphabetical order, including disabled rules.
   A disabled rule (`'off'`) has a comment explaining why
   (for example `// This rule is for PropTypes users`).
 - Options are spelled out explicitly, even when they equal the defaults.
-- **Deprecated rules:** add a comment above the rule, for example
-  `// Deprecated since eslint-plugin-react v7.32.0. Use `react/sort-default-props`.`
+  Use the strictest value of each option, unless a comment above it gives the reason for another value.
+- **Deprecated rules** are `'off'`, also when they have no replacement.
+  Keep their options, and add a comment above the rule with the version and the replacement or the reason,
+  for example `// Deprecated since eslint-plugin-react v7.32.0. Use `react/sort-default-props`.`
   or `// Deprecated. Use https://eslint.style/rules/jsx/<rule>.`
-  Rules deprecated in favor of `@stylistic` are `'off'`, because the base config enables the `@stylistic` replacement.
+  When the replacement belongs to the same plugin, enable it in the same commit.
   Remove a rule (and its `index.adoc` row) only when the plugin removes it.
 - Any rule change must also update that plugin's `index.adoc` table.
 - Public exports have JSDoc with an `@since vX.Y.Z` tag.
@@ -815,7 +831,7 @@ For each React plugin update:
 
 - Read the release notes (and security advisories) for every intervening version
   and map new, deprecated, and changed rules to this config.
-- Enable new rules, comment deprecated ones (keeping their configuration), remove removed ones,
+- Enable new rules, turn deprecated ones off with a comment (keeping their options), remove removed ones,
   and adjust severities when fixers are added.
 - The commit usually touches `package.json`, `package-lock.json`, `<plugin>-config.ts`, and `index.adoc`.
 - State in the report what a person should verify (versions, notes, decisions) as **NEEDS HUMAN** items.

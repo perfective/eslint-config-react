@@ -99,10 +99,11 @@ Find:
 
 - new rules that are not configured;
 - configured rules that the plugin removed;
-- deprecated rules without a deprecation comment;
+- deprecated rules that are not `'off'` or have no deprecation comment;
 - rules whose fixability changed (the severity convention);
 - new options of configured rules (compare the `meta.schema` keys with the configured options);
-- `index.adoc` rows out of sync with the config (rule list, `Recommended`, `Fixed`, and `Config` columns).
+- `index.adoc` rows out of sync with the config
+  (the rule list, the `[recommended]`, `[deprecated]`, `[fixable]`, and `[suggestions]` notes, and the `Config` column).
 
 Cross-check the result against the release notes from step 3:
 options and behavior changes are only in the notes.
@@ -123,7 +124,9 @@ Use `references/decisions.md` and the precedent in `git log -- src/config/<plugi
 
 - Edit `src/config/<plugin>/<plugin>-config.ts` (or `src/config/react/jsx.ts`),
   keeping rules in alphabetical order with explicit options.
-- Update the `src/config/<plugin>/index.adoc` table in the same commit.
+- Update the `src/config/<plugin>/index.adoc` table in the same commit (`Rule | Config` rows),
+  including the notes after the rule link
+  (preset, `[deprecated]`, `[fixable]` or `[partially fixable]`, `[suggestions]`).
 - Check coherence with the base config:
   overlapping rules, rules that `@stylistic` replaces, and the overrides in `perfective-eslint-react-config.ts`.
 - Do **not** edit `README.*`, `CHANGELOG.adoc`, `MIGRATION_GUIDE.adoc`, or `.github/`:
