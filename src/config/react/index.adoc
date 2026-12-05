@@ -518,7 +518,7 @@ The `link:https://github.com/jsx-eslint/eslint-plugin-react[eslint-plugin-react]
 
 | `link:{eslint-react-rules}/jsx-sort-props.md[react/jsx-sort-props]`
 |
-|
+| Yes
 | Warning
 4+| Replaces `@stylistic/jsx-sort-props`, which `@stylistic/eslint-plugin` v6.0.0 removed.
 
