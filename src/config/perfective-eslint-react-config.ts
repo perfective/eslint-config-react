@@ -1,6 +1,6 @@
 import { Linter } from 'eslint';
 
-import { perfectiveEslintConfig, typescriptFiles } from '@perfective/eslint-config';
+import { ecmaFiles, perfectiveEslintConfig, typescriptFiles } from '@perfective/eslint-config';
 
 import { jsxA11yConfig } from './jsx-a11y/jsx-a11y-config';
 import { reactConfig } from './react/react-config';
@@ -21,6 +21,7 @@ export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Lint
         reactHooksConfig,
         reactPerfConfig,
         {
+            files: ecmaFiles,
             rules: {
                 '@stylistic/indent': ['warn', 4, {
                     // TODO: Research more options using https://astexplorer.net
@@ -33,8 +34,9 @@ export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Lint
                          */
                         'TSTypeParameterInstantiation',
                     ],
+                    jsx: 4,
                 }],
-                'unicorn/prevent-abbreviations': ['warn', unicornPreventAbbreviations()],
+                'unicorn/name-replacements': ['warn', unicornPreventAbbreviations()],
             },
         },
         {

@@ -24,7 +24,7 @@ for compatibility with React.
 |
 | Error
 
-| `unicorn/prevent-abbreviations`
+| `unicorn/name-replacements`
 |
 |
 | Warning

@@ -1,10 +1,9 @@
 import { describe, expect, it } from '@jest/globals';
-import { UnicornPreventAbbreviations } from '@perfective/eslint-config/unicorn';
 
 import { unicornPreventAbbreviations } from './unicorn';
 
 describe(unicornPreventAbbreviations, () => {
-    it('overrides @perfective/eslint-config configuration for the unicorn/prevent-abbreviations rule', () => {
+    it('overrides @perfective/eslint-config configuration for the unicorn/name-replacements rule', () => {
         expect(unicornPreventAbbreviations())
             .toStrictEqual({
                 replacements: {
@@ -38,10 +37,10 @@ describe(unicornPreventAbbreviations, () => {
                 ignore: [
                     /e2e/u,
                 ],
-            } as UnicornPreventAbbreviations);
+            });
     });
 
-    it('allows to extend the unicorn/prevent-abbreviations rule', () => {
+    it('allows to extend the unicorn/name-replacements rule', () => {
         expect(unicornPreventAbbreviations({
             dbs: false,
         }, {
@@ -80,6 +79,6 @@ describe(unicornPreventAbbreviations, () => {
                 ignore: [
                     /e2e/u,
                 ],
-            } as UnicornPreventAbbreviations);
+            });
     });
 });

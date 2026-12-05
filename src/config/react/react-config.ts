@@ -2,6 +2,7 @@ import { ESLint, Linter } from 'eslint';
 import react from 'eslint-plugin-react';
 import globals from 'globals';
 
+import { fixupPluginRules } from '@eslint/compat';
 import { javascriptFiles, typescriptFiles } from '@perfective/eslint-config';
 
 import { reactJsxRules } from './jsx';
@@ -10,7 +11,8 @@ export function reactConfig(): Linter.Config {
     return {
         files: [...javascriptFiles, ...typescriptFiles],
         plugins: {
-            react: react as ESLint.Plugin,
+            // eslint-plugin-react v7.37.5 uses the context methods that ESLint v10 removed
+            react: fixupPluginRules(react as ESLint.Plugin),
         },
         languageOptions: {
             parserOptions: {

@@ -5,7 +5,8 @@ import {
 } from '@perfective/eslint-config/unicorn';
 
 /**
- * Adds React-specific abbreviations for the `unicorn/prevent-abbreviations` rule.
+ * Adds React-specific abbreviations for the `unicorn/name-replacements` rule
+ * (previously `unicorn/prevent-abbreviations`).
  */
 export function unicornPreventAbbreviations(
     replacements: UnicornPreventAbbreviationReplacements = {},
