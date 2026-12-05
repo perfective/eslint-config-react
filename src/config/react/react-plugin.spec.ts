@@ -1,46 +1,29 @@
-import { Linter } from 'eslint';
 import react from 'eslint-plugin-react';
 
 import { describe, expect, it } from '@jest/globals';
 
-import { reactPlugin, withReactPlugin } from './react-plugin';
+import { reactPlugin } from './react-plugin';
+
+const originalRules = { ...react.rules };
 
 describe(reactPlugin, () => {
-    it('returns the same wrapped instance of eslint-plugin-react on each call', () => {
-        expect(reactPlugin()).toBe(reactPlugin());
-        expect(reactPlugin()).not.toBe(react);
-    });
-});
-
-describe(withReactPlugin, () => {
-    it('keeps a config without the react plugin', () => {
-        const config: Linter.Config = {
-            rules: {
-                'react/jsx-key': 'error',
-            },
-        };
-
-        expect(withReactPlugin(config)).toBe(config);
+    it('returns the eslint-plugin-react object, so its flat presets register the same plugin', () => {
+        expect(reactPlugin()).toBe(react);
+        expect(react.configs.flat['jsx-runtime'].plugins.react).toBe(reactPlugin());
     });
 
-    it('replaces the react plugin of a flat preset with the wrapped instance', () => {
-        const preset = react.configs.flat['jsx-runtime'] as Linter.Config;
+    it('wraps each rule of eslint-plugin-react', () => {
+        reactPlugin();
 
-        expect(withReactPlugin(preset)).toStrictEqual({
-            ...preset,
-            plugins: {
-                react: reactPlugin(),
-            },
-        });
+        expect(Object.keys(react.rules)).toStrictEqual(Object.keys(originalRules));
+        expect(react.rules['jsx-filename-extension']).not.toBe(originalRules['jsx-filename-extension']);
     });
 
-    it('keeps the wrapped instance', () => {
-        const config: Linter.Config = {
-            plugins: {
-                react: reactPlugin(),
-            },
-        };
+    it('keeps the wrapped rules on each call', () => {
+        reactPlugin();
+        const rules = { ...react.rules };
+        reactPlugin();
 
-        expect(withReactPlugin(config)).toStrictEqual(config);
+        expect(react.rules).toStrictEqual(rules);
     });
 });

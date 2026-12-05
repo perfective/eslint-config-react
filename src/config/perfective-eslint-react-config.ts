@@ -1,10 +1,9 @@
 import { Linter } from 'eslint';
 
-import { ecmaFiles, perfectiveEslintConfig, typescriptFiles } from '@perfective/eslint-config';
+import { ecmaFiles, LinterConfig, perfectiveEslintConfig, typescriptFiles } from '@perfective/eslint-config';
 
 import { jsxA11yConfig } from './jsx-a11y/jsx-a11y-config';
 import { reactConfig } from './react/react-config';
-import { withReactPlugin } from './react/react-plugin';
 import { reactHooksConfig } from './react-hooks/react-hooks-config';
 import { reactPerfConfig } from './react-perf/react-perf-config';
 import { typescriptEslintNamingConvention } from './typescript-eslint/rules/typescript-eslint';
@@ -15,7 +14,7 @@ import { unicornPreventAbbreviations } from './unicorn/rules/unicorn';
  *
  * @since v0.17.0
  */
-export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Linter.Config[] {
+export function perfectiveEslintReactConfig(configs: LinterConfig[] = []): Linter.Config[] {
     return perfectiveEslintConfig([
         jsxA11yConfig,
         reactConfig,
@@ -52,7 +51,6 @@ export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Lint
                 'prefer-arrow/prefer-arrow-functions': 'off',
             },
         },
-        // The flat presets of eslint-plugin-react register the plugin without the ESLint v10 wrapper
-        ...configs.map(withReactPlugin),
+        ...configs,
     ]);
 }

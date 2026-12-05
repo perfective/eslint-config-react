@@ -1,32 +1,21 @@
-import { ESLint, Linter } from 'eslint';
+import { ESLint, Rule } from 'eslint';
 import react from 'eslint-plugin-react';
 
-import { fixupPluginRules } from '@eslint/compat';
+import { fixupRule } from '@eslint/compat';
 
 /**
- * Returns `eslint-plugin-react` wrapped for ESLint v10.
+ * Returns `eslint-plugin-react` with its rules wrapped for ESLint v10.
  *
  * Eslint-plugin-react v7.37.5 uses the context methods that ESLint v10 removed.
- * `fixupPluginRules()` caches the wrapped plugin, so each call returns the same instance.
+ * The rules are replaced in place,
+ * so the flat presets of eslint-plugin-react register the same plugin object
+ * wherever a consumer adds them.
+ * `fixupRule()` returns an already wrapped rule as it is, so each call keeps the same rules.
  */
 export function reactPlugin(): ESLint.Plugin {
-    return fixupPluginRules(react);
-}
-
-/**
- * Replaces the `react` plugin of a given config with its wrapped instance,
- * so the flat presets of eslint-plugin-react register the same plugin object as `reactConfig()`.
- */
-export function withReactPlugin(config: Linter.Config): Linter.Config {
-    const plugin = config.plugins?.['react'];
-    if (plugin === undefined) {
-        return config;
-    }
-    return {
-        ...config,
-        plugins: {
-            ...config.plugins,
-            react: fixupPluginRules(plugin),
-        },
-    };
+    const rules = react.rules as Record<string, Rule.RuleModule>;
+    Object.assign(rules, Object.fromEntries(
+        Object.entries(rules).map(([name, rule]) => [name, fixupRule(rule)]),
+    ));
+    return react;
 }
