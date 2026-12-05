@@ -1,9 +1,10 @@
 import { Linter } from 'eslint';
 
-import { perfectiveEslintConfig, typescriptFiles } from '@perfective/eslint-config';
+import { ecmaFiles, perfectiveEslintConfig, typescriptFiles } from '@perfective/eslint-config';
 
 import { jsxA11yConfig } from './jsx-a11y/jsx-a11y-config';
 import { reactConfig } from './react/react-config';
+import { withReactPlugin } from './react/react-plugin';
 import { reactHooksConfig } from './react-hooks/react-hooks-config';
 import { reactPerfConfig } from './react-perf/react-perf-config';
 import { typescriptEslintNamingConvention } from './typescript-eslint/rules/typescript-eslint';
@@ -21,6 +22,7 @@ export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Lint
         reactHooksConfig,
         reactPerfConfig,
         {
+            files: ecmaFiles,
             rules: {
                 '@stylistic/indent': ['warn', 4, {
                     // TODO: Research more options using https://astexplorer.net
@@ -33,8 +35,13 @@ export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Lint
                          */
                         'TSTypeParameterInstantiation',
                     ],
+                    jsx: 4,
                 }],
-                'unicorn/prevent-abbreviations': ['warn', unicornPreventAbbreviations()],
+                // Conflicts with `react/jsx-boolean-value`, which requires explicit `true` values
+                '@stylistic/jsx-shorthand-boolean': 'off',
+                // Conflicts with `react/jsx-fragments`, which requires the `React.Fragment` element
+                '@stylistic/jsx-shorthand-fragment': 'off',
+                'unicorn/name-replacements': ['warn', unicornPreventAbbreviations()],
             },
         },
         {
@@ -45,6 +52,7 @@ export function perfectiveEslintReactConfig(configs: Linter.Config[] = []): Lint
                 'prefer-arrow/prefer-arrow-functions': 'off',
             },
         },
-        ...configs,
+        // The flat presets of eslint-plugin-react register the plugin without the ESLint v10 wrapper
+        ...configs.map(withReactPlugin),
     ]);
 }

@@ -10,7 +10,7 @@ React linting rules.
 | Rule | Recommended | Fixed | Config
 
 | `link:{eslint-react-perf-rules}/jsx-no-jsx-as-prop.md[react-perf/jsx-no-jsx-as-prop]`
-| Yes
+|
 |
 | Error
 

@@ -1,16 +1,16 @@
-import { ESLint, Linter } from 'eslint';
-import react from 'eslint-plugin-react';
+import { Linter } from 'eslint';
 import globals from 'globals';
 
 import { javascriptFiles, typescriptFiles } from '@perfective/eslint-config';
 
 import { reactJsxRules } from './jsx';
+import { reactPlugin } from './react-plugin';
 
 export function reactConfig(): Linter.Config {
     return {
         files: [...javascriptFiles, ...typescriptFiles],
         plugins: {
-            react: react as ESLint.Plugin,
+            react: reactPlugin(),
         },
         languageOptions: {
             parserOptions: {

@@ -403,7 +403,7 @@ The `link:https://github.com/jsx-eslint/eslint-plugin-react[eslint-plugin-react]
 |
 | Deprecated
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-indent.
+4+| Use https://eslint.style/rules/indent with the `jsx` option.
 
 | `link:{eslint-react-rules}/jsx-indent-props.md[react/jsx-indent-props]`
 |
@@ -503,7 +503,7 @@ The `link:https://github.com/jsx-eslint/eslint-plugin-react[eslint-plugin-react]
 |
 | Deprecated
 | Off
-4+| Use https://eslint.style/rules/jsx/jsx-props-no-multi-spaces.
+4+| Use https://eslint.style/rules/no-multi-spaces.
 
 | `link:{eslint-react-rules}/jsx-props-no-spreading.md[react/jsx-props-no-spreading]`
 |
@@ -518,9 +518,9 @@ The `link:https://github.com/jsx-eslint/eslint-plugin-react[eslint-plugin-react]
 
 | `link:{eslint-react-rules}/jsx-sort-props.md[react/jsx-sort-props]`
 |
-| Deprecated
-| Off
-4+| Use https://eslint.style/rules/jsx/jsx-sort-props.
+| Yes
+| Warning
+4+| Replaces `@stylistic/jsx-sort-props`, which `@stylistic/eslint-plugin` v6.0.0 removed.
 
 | `link:{eslint-react-rules}/jsx-space-before-closing.md[react/jsx-space-before-closing]`
 |
