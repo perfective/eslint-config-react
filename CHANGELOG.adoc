@@ -37,16 +37,16 @@ to `link:{eslint-config-tags}/v0.34.1[0.34.1]`:
 +
 ** Supports TypeScript v5.9.
 +
-** Updated `eslint-plugin-react-hooks` to `5.2.0`.
-** Patched `eslint-plugin-react-perf` to `3.3.3`.
-** Removed `eslint-plugin-react-hooks-ssr` as unmaintained.
+* Updated `eslint-plugin-react-hooks` to `5.2.0`.
+* Patched `eslint-plugin-react-perf` to `3.3.3`.
+* Removed `eslint-plugin-react-hooks-ssr` as unmaintained.
 +
 * Moved `typescriptEslintNamingConvention` from `@perfective/eslint-config-react/rules`
-to `@perfective/eslint-config-react/typescript-eslint.
+to `@perfective/eslint-config-react/typescript-eslint`.
 * Moved `unicornPreventAbbreviations` from `@perfective/eslint-config-react/rules`
-to `@perfective/eslint-config-react/unicorn.
+to `@perfective/eslint-config-react/unicorn`.
 +
-* Removed `@perfective/eslint-config/rules` re-exports from `@perfective/eslint-config`:
+* Removed `@perfective/eslint-config/rules` re-exports from `@perfective/eslint-config-react`:
 +
 ** `cypressImportNoExtraneousDependencies`,
 ** `ImportNoExtraneousDependencies`,
@@ -146,14 +146,16 @@ to `link:{eslint-config-tags}/v0.23.1[0.23.1]`.
 
 == v0.12.0
 
-* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]` to `link:{eslint-config-tags}/v0.23.0[0.23.0]`.
+* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
+to `link:{eslint-config-tags}/v0.23.0[0.23.0]`.
 * Updated `eslint-plugin-jsx-a11y` to `6.8.0`.
 
 
 == v0.11.0
 
-* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]` to `link:{eslint-config-tags}/v0.22.0[0.22.0]`.
-** Supports TypeScript v5.2
+* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
+to `link:{eslint-config-tags}/v0.22.0[0.22.0]`.
+** Supports TypeScript v5.2.
 ** Marked `eslint-plugin-cypress` as an optional peer dependency.
 ** Marked `eslint-plugin-jest` as an optional peer dependency.
 ** Marked `eslint-plugin-jest-formatting` as a conditionally optional peer dependency:
@@ -169,15 +171,17 @@ To update see the https://github.com/perfective/eslint-config-react/blob/main/MI
 
 == v0.11.0-beta
 
-* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]` to `link:{eslint-config-tags}/v0.22.0-beta[0.22.0-beta]`.
-** Supports TypeScript v5.2
+* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
+to `link:{eslint-config-tags}/v0.22.0-beta[0.22.0-beta]`.
+** Supports TypeScript v5.2.
 +
 * Patched `eslint-plugin-react` to `7.33.2`.
 
 
 == v0.11.0-alpha
 
-* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]` to `link:{eslint-config-tags}/v0.21.0-beta.3[0.21.0-beta.3]`.
+* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
+to `link:{eslint-config-tags}/v0.21.0-beta.3[0.21.0-beta.3]`.
 ** Supports TypeScript v5.0.
 ** Marked `eslint-plugin-cypress` as an optional peer dependency.
 ** Marked `eslint-plugin-jest` as an optional peer dependency.
@@ -200,12 +204,15 @@ to `link:{eslint-config-tags}/v0.20.0[0.20.0]`.
 +
 * Updated `eslint-plugin-react` to `7.32.2`:
 ** Enabled the `link:{eslint-react-rules}/sort-default-props.md[react/sort-default-props]` rule as an error.
-** Enabled the `link:{eslint-react-rules}/no-object-type-as-default-prop.md[react/no-object-type-as-default-prop]` rule as an error.
-** Disabled the `react/jsx-sort-detault-props` rule as deprecated.
+** Enabled the `link:{eslint-react-rules}/no-object-type-as-default-prop.md[react/no-object-type-as-default-prop]` rule
+as an error.
+** Disabled the `react/jsx-sort-default-props` rule as deprecated.
 +
 * Updated `eslint-plugin-jsx-a11y` to `6.7.1`:
-** Enabled the `link:{eslint-jsx-a11y-rules}/no-aria-hidden-on-focusable.md[jsx-a11y/no-aria-hidden-on-focusable]` rule as an error.
-** Enabled the `link:{eslint-jsx-a11y-rules}/prefer-tag-over-role.md[jsx-a11y/prefer-tag-over-role]` rule as an error.
+** Enabled the `link:{eslint-jsx-a11y-rules}/no-aria-hidden-on-focusable.md[jsx-a11y/no-aria-hidden-on-focusable]` rule
+as an error.
+** Enabled the `link:{eslint-jsx-a11y-rules}/prefer-tag-over-role.md[jsx-a11y/prefer-tag-over-role]` rule
+as an error.
 
 
 == v0.9.0
@@ -221,7 +228,7 @@ to `link:{eslint-config-tags}/v0.20.0[0.20.0]`.
 to `link:{eslint-config-tags}/v0.18.0[0.18.0]`.
 +
 * Updated `eslint-plugin-react` to `7.30.1`:
-** Enabled `link:{eslint-react-rules}/hook-use-state.md[react/hook-use-state]` as an error;
+** Enabled `link:{eslint-react-rules}/hook-use-state.md[react/hook-use-state]` as an error.
 ** Enabled `link:{eslint-react-rules}/iframe-missing-sandbox.md[react/iframe-missing-sandbox]` as an error.
 ** Enabled `link:{eslint-react-rules}/jsx-no-leaked-render.md[react/jsx-no-leaked-render]` as a warning.
 +
@@ -244,8 +251,8 @@ to `link:{eslint-config-tags}/v0.18.0[0.18.0]`.
 * Updated `@perfective/eslint-config` to `0.16.0-beta.1`.
 +
 * Updated `eslint-plugin-react` to `7.28.0`:
-** Enable `react/no-arrow-function-lifecycle` as a warning;
-** Enable `react/no-invalid-html-attribute` as a warning.
+** Enabled `react/no-arrow-function-lifecycle` as a warning.
+** Enabled `react/no-invalid-html-attribute` as a warning.
 +
 * Updated `eslint-plugin-jsx-a11y` to `6.5.1`.
 * Updated `eslint-plugin-react-hooks` to `4.3.0`.
@@ -276,7 +283,7 @@ to `link:{eslint-config-tags}/v0.18.0[0.18.0]`.
 
 == v0.5.0
 
-* Updated `@perfective/eslint-config` to `0.15.0`;
+* Updated `@perfective/eslint-config` to `0.15.0`.
 * Updated `eslint-plugin-react` to `7.24.0`.
 
 
@@ -295,7 +302,7 @@ to `link:{eslint-config-tags}/v0.18.0[0.18.0]`.
 ** Enabled `react/jsx-no-constructed-context-values`;
 ** Enabled `react/no-unstable-nested-components`;
 ** Set `react/jsx-no-target-blank` to _warning_ as it is now fixable.
-* Initialize rules documentation.
+* Initialized the rules documentation.
 
 
 == v0.2.0

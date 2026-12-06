@@ -1,8 +1,8 @@
 = Perfective ESLint Config for React
 
 `@perfective/eslint-config-react` provides
-a https://eslint.org/docs/latest/developer-guide/shareable-configs[shareable ESLint configuration]
-for https://reactjs.org[React] development.
+a https://eslint.org/docs/latest/extend/shareable-configs[shareable ESLint configuration]
+for https://react.dev[React] development.
 
 `@perfective/eslint-config-react` adds the following ESLint plugins to the
 `link:https://www.npmjs.com/package/@perfective/eslint-config[@perfective/eslint-config]` configuration:
@@ -15,7 +15,7 @@ for https://reactjs.org[React] development.
 
 == Setup
 
-. Require `@perfective/eslint-config-react`:
+. Install `@perfective/eslint-config-react`:
 +
 [source,bash]
 ----
@@ -24,7 +24,7 @@ npm install --save-dev @perfective/eslint-config-react
 +
 Required peer dependencies are installed automatically.
 +
-. Import `perfectiveEslintReactConfig` to `eslint.config.js`:
+. Import `perfectiveEslintReactConfig` into `eslint.config.js`:
 +
 [source,javascript]
 ----
@@ -33,7 +33,7 @@ import { perfectiveEslintReactConfig } from '@perfective/eslint-config-react';
 export default perfectiveEslintReactConfig();
 ----
 +
-. _Optional_ Install optional peer dependencies to add tool-specific linting rules.
+. _Optional:_ Install optional peer dependencies to add tool-specific linting rules.
 +
 [source,bash]
 ----
@@ -45,7 +45,7 @@ npm install --save-dev \
     eslint-plugin-testing-library
 ----
 +
-Import configurations to `eslint.config.js`.
+Import configurations into `eslint.config.js`.
 +
 [source,javascript]
 ----
@@ -69,9 +69,10 @@ export default perfectiveEslintReactConfig([
 ----
 +
 NOTE: `*.d.ts` files and `dist` directories are ignored by the configuration.
-`node_modules` and dot-files are ignored by the `eslint`.
-If more directories or file types need to be ignored, see the
-`link:https://eslint.org/docs/latest/use/configure/ignore#the-eslintignore-file[.eslintignore]` file docs.
+`node_modules` and dot-files are ignored by ESLint.
+If more directories or file types need to be ignored,
+add a config with the `ignores` key
+(see https://eslint.org/docs/latest/use/configure/ignore[Ignore Files]).
 
 
 == Packages

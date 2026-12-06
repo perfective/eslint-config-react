@@ -1,8 +1,8 @@
 # Perfective ESLint Config for React
 
 `@perfective/eslint-config-react` provides
-a [shareable ESLint configuration](https://eslint.org/docs/latest/developer-guide/shareable-configs)
-for [React](https://reactjs.org) development.
+a [shareable ESLint configuration](https://eslint.org/docs/latest/extend/shareable-configs)
+for [React](https://react.dev) development.
 
 `@perfective/eslint-config-react` adds the following ESLint plugins to the
 [`@perfective/eslint-config`](https://www.npmjs.com/package/@perfective/eslint-config) configuration:
@@ -14,7 +14,7 @@ for [React](https://reactjs.org) development.
 
 ## Setup
 
-1. Require `@perfective/eslint-config-react`:
+1. Install `@perfective/eslint-config-react`:
 
     ```bash
     npm install --save-dev @perfective/eslint-config-react
@@ -22,7 +22,7 @@ for [React](https://reactjs.org) development.
 
     Required peer dependencies are installed automatically.
 
-2. Import `perfectiveEslintReactConfig` to `eslint.config.js`:
+2. Import `perfectiveEslintReactConfig` into `eslint.config.js`:
 
     ```javascript
     import { perfectiveEslintReactConfig } from '@perfective/eslint-config-react';
@@ -30,18 +30,18 @@ for [React](https://reactjs.org) development.
     export default perfectiveEslintReactConfig();
     ```
 
-3. _Optional_ Install optional peer dependencies to add tool-specific linting rules.
+3. _Optional:_ Install optional peer dependencies to add tool-specific linting rules.
 
     ```bash
     npm install --save-dev \
-    eslint-plugin-cypress \
-    eslint-plugin-jest \
-    eslint-plugin-jest-dom \
-    eslint-plugin-rxjs-x \
-    eslint-plugin-testing-library
+        eslint-plugin-cypress \
+        eslint-plugin-jest \
+        eslint-plugin-jest-dom \
+        eslint-plugin-rxjs-x \
+        eslint-plugin-testing-library
     ```
 
-    Import configurations to `eslint.config.js`.
+    Import configurations into `eslint.config.js`.
 
     ```javascript
     import { perfectiveEslintReactConfig } from '@perfective/eslint-config-react';
@@ -64,9 +64,10 @@ for [React](https://reactjs.org) development.
     ```
 
     > **Note:** `*.d.ts` files and `dist` directories are ignored by the configuration.
-    > `node_modules` and dot-files are ignored by the `eslint`.
-    > If more directories or file types need to be ignored, see the
-    > [`.eslintignore` file](https://eslint.org/docs/latest/use/configure/ignore#the-eslintignore-file) docs.
+    > `node_modules` and dot-files are ignored by ESLint.
+    > If more directories or file types need to be ignored,
+    > add a config with the `ignores` key
+    > (see [Ignore Files](https://eslint.org/docs/latest/use/configure/ignore)).
 
-Read the [full documentation](https://github.com/perfective/estlint-config-react/blob/main/README.adoc)
+Read the [full documentation](https://github.com/perfective/eslint-config-react/blob/main/README.adoc)
 in the repository.
