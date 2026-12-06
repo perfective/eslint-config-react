@@ -37,6 +37,14 @@ const eslintConfig = perfectiveEslintReactConfig([
         },
     },
     {
+        settings: {
+            react: {
+                // This repository does not install the `react` package
+                version: '19.2.0',
+            },
+        },
+    },
+    {
         rules: {
             'import-x/no-extraneous-dependencies': ['error', importNoExtraneousDependencies({
                 devDependencies: [...jestFiles, ...configurationFiles],

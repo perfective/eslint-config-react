@@ -22,6 +22,12 @@ export function reactConfig(): Linter.Config {
                 ...globals.browser,
             },
         },
+        settings: {
+            react: {
+                // Use the version of the installed `react` package
+                version: 'detect',
+            },
+        },
         rules: {
             ...reactJsxRules,
             'react/boolean-prop-naming': ['error', {

@@ -3,6 +3,21 @@
 
 The `link:https://github.com/jsx-eslint/eslint-plugin-react[eslint-plugin-react]` provides ESLint rules for React.
 
+The config sets the `react.version` setting to `detect`,
+so the rules use the version of the installed `react` package.
+To lint without the `react` package, set the version in the `eslint.config.js`:
+
+[source,javascript]
+----
+{
+    settings: {
+        react: {
+            version: '19.2.0',
+        },
+    },
+}
+----
+
 
 == Supported Rules
 
