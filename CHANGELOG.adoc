@@ -12,11 +12,15 @@
 * **Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
 to `link:{eslint-config-tags}/v0.35.1[0.35.1]`**:
 +
+** **Required Node.js `^22.22.2 || >=24.15.0`** (the minimum of `eslint-plugin-jsdoc` v65).
+** Supports TypeScript v6.0.
 ** Upgraded the `eslint` peer dependency to `^10.16.0`.
 ** Replaced the `eslint-plugin-import` peer dependency with `eslint-plugin-import-x`.
+** **Renamed the `import/*` rules and settings to `import-x/*`**.
 ** Disabled the `unicorn/consistent-boolean-name` rule.
 ** Disabled the `unicorn/max-nested-calls` rule.
 +
+* Changed the npm dist-tag of a lower stable release from a legacy `vX.Y.x` branch to `lts-v0.<minor>`.
 * Added the `@eslint/compat` dependency
 to wrap the `eslint-plugin-react` rules with `fixupRule()` for ESLint v10.
 * `perfectiveEslintReactConfig()` accepts config functions (`LinterConfig`).
@@ -53,11 +57,9 @@ and set its `functions` option to `defaultArguments`.
 of the `link:{eslint-react-rules}/jsx-no-script-url.md[react/jsx-no-script-url]` rule.
 +
 * Updated `eslint-plugin-react-hooks` to `7.1.1`:
-** Enabled the `link:{eslint-react-hooks-rules}/capitalized-calls[react-hooks/capitalized-calls]` rule as an error.
-** Enabled the
-`link:{eslint-react-hooks-rules}/no-deriving-state-in-effects[react-hooks/no-deriving-state-in-effects]` rule
-as an error.
-** Enabled the `link:{eslint-react-hooks-rules}/void-use-memo[react-hooks/void-use-memo]` rule as an error.
+** Enabled the `react-hooks/capitalized-calls` rule as an error.
+** Enabled the `react-hooks/no-deriving-state-in-effects` rule as an error.
+** Enabled the `react-hooks/void-use-memo` rule as an error.
 ** Disabled the deprecated
 `link:{eslint-react-hooks-rules}/component-hook-factories[react-hooks/component-hook-factories]` rule.
 ** Enabled the `requireExplicitEffectDeps` option
