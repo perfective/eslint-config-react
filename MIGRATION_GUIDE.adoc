@@ -9,6 +9,70 @@ Migration between minor versions follows the same steps:
 ** fix errors or check auto-fixes of warnings;
 ** check for the regressions.
 
+== From `v0.18.0` to `v0.19.0`
+
+* *Migrate to ESLint v10*:
++
+** Update `eslint` to `^10.16.0`
+and the other peer dependencies (_if explicitly configured in `package.json`_).
+** Replace `eslint-plugin-import` with `eslint-plugin-import-x` (_if explicitly configured in `package.json`_).
++
+* *Rename the `unicorn/prevent-abbreviations` rule overrides to `unicorn/name-replacements`* (_if present_):
++
+.Before
+[source,javascript]
+----
+import { perfectiveEslintReactConfig } from '@perfective/eslint-config-react';
+import { unicornPreventAbbreviations } from '@perfective/eslint-config-react/unicorn';
+
+export default perfectiveEslintReactConfig([
+    {
+        rules: {
+            'unicorn/prevent-abbreviations': ['warn', unicornPreventAbbreviations({ /* ... */ })],
+        },
+    },
+]);
+----
++
+.After
+[source,javascript]
+----
+import { perfectiveEslintReactConfig } from '@perfective/eslint-config-react';
+import { unicornPreventAbbreviations } from '@perfective/eslint-config-react/unicorn';
+
+export default perfectiveEslintReactConfig([
+    {
+        rules: {
+            'unicorn/name-replacements': ['warn', unicornPreventAbbreviations({ /* ... */ })],
+        },
+    },
+]);
+----
++
+* Disable and gradually enable new rules in the `eslint.config.js`:
++
+.eslint.config.js
+[source,javascript]
+----
+import { perfectiveEslintReactConfig } from '@perfective/eslint-config-react';
+
+export default perfectiveEslintReactConfig([
+    // ...Optional plugins configs...
+    {
+        rules: {
+            'jsx-a11y/anchor-ambiguous-text': 'off',
+            'jsx-a11y/control-has-associated-label': 'off',
+            'react-hooks/capitalized-calls': 'off',
+            'react-hooks/no-deriving-state-in-effects': 'off',
+            'react-hooks/void-use-memo': 'off',
+            'react/jsx-sort-props': 'off',
+            'react/no-unused-class-component-methods': 'off',
+        },
+    },
+]);
+----
+
+
 == From `v0.17.0` to `v0.18.0`
 
 * Disable and gradually enable new rules in the `eslint.config.js`:

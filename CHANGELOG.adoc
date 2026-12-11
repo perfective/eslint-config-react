@@ -3,6 +3,81 @@
 :eslint-react-rules: https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules
 :eslint-react-hooks-rules: https://react.dev/reference/eslint-plugin-react-hooks/lints
 :eslint-jsx-a11y-rules: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/main/docs/rules
+:eslint-stylistic-rules: https://eslint.style/rules
+
+== v0.19.0
+
+* **Migrated to ESLint v10**.
++
+* **Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
+to `link:{eslint-config-tags}/v0.35.1[0.35.1]`**:
++
+** Upgraded the `eslint` peer dependency to `^10.16.0`.
+** Replaced the `eslint-plugin-import` peer dependency with `eslint-plugin-import-x`.
+** Disabled the `unicorn/consistent-boolean-name` rule.
+** Disabled the `unicorn/max-nested-calls` rule.
++
+* Added the `@eslint/compat` dependency
+to wrap the `eslint-plugin-react` rules with `fixupRule()` for ESLint v10.
+* `perfectiveEslintReactConfig()` accepts config functions (`LinterConfig`).
+* Moved the React-specific abbreviations from the `unicorn/prevent-abbreviations` rule
+to the `unicorn/name-replacements` rule.
+* Set the `jsx` option of the `link:{eslint-stylistic-rules}/indent[@stylistic/indent]` rule to `4`.
+* Applied the overrides of the `@perfective/eslint-config` rules only to JavaScript and TypeScript files.
+* Disabled the `link:{eslint-stylistic-rules}/jsx-shorthand-boolean[@stylistic/jsx-shorthand-boolean]` rule,
+as it conflicts with `react/jsx-boolean-value`.
+* Disabled the `link:{eslint-stylistic-rules}/jsx-shorthand-fragment[@stylistic/jsx-shorthand-fragment]` rule,
+as it conflicts with `react/jsx-fragments`.
++
+* Aligned the `eslint-plugin-react` rules with `7.37.5`:
+** Set the `react.version` setting to `detect`.
+** Enabled the `link:{eslint-react-rules}/jsx-sort-props.md[react/jsx-sort-props]` rule as a warning,
+with the options of the removed `@stylistic/jsx-sort-props` rule.
+** Enabled the
+`link:{eslint-react-rules}/no-unused-class-component-methods.md[react/no-unused-class-component-methods]` rule
+as an error.
+** Changed the `link:{eslint-react-rules}/no-invalid-html-attribute.md[react/no-invalid-html-attribute]` rule
+severity to an error.
+** Changed the `link:{eslint-react-rules}/sort-prop-types.md[react/sort-prop-types]` rule severity to a warning.
+** Disabled the `link:{eslint-react-rules}/self-closing-comp.md[react/self-closing-comp]` rule,
+as `@stylistic/jsx-self-closing-comp` is enabled.
+** Forbade unescaped `"` and `'`
+in the `link:{eslint-react-rules}/no-unescaped-entities.md[react/no-unescaped-entities]` rule.
+** Enabled the `checkAliases` option of the `link:{eslint-react-rules}/no-unsafe.md[react/no-unsafe]` rule.
+** Set the `skipShapeProps` option
+of the `link:{eslint-react-rules}/no-unused-prop-types.md[react/no-unused-prop-types]` rule to `false`.
+** Enabled the `forbidDefaultForRequired` option
+of the `link:{eslint-react-rules}/require-default-props.md[react/require-default-props]` rule,
+and set its `functions` option to `defaultArguments`.
+** Enabled the `includeFromSettings` option
+of the `link:{eslint-react-rules}/jsx-no-script-url.md[react/jsx-no-script-url]` rule.
++
+* Updated `eslint-plugin-react-hooks` to `7.1.1`:
+** Enabled the `link:{eslint-react-hooks-rules}/capitalized-calls[react-hooks/capitalized-calls]` rule as an error.
+** Enabled the
+`link:{eslint-react-hooks-rules}/no-deriving-state-in-effects[react-hooks/no-deriving-state-in-effects]` rule
+as an error.
+** Enabled the `link:{eslint-react-hooks-rules}/void-use-memo[react-hooks/void-use-memo]` rule as an error.
+** Disabled the deprecated
+`link:{eslint-react-hooks-rules}/component-hook-factories[react-hooks/component-hook-factories]` rule.
+** Enabled the `requireExplicitEffectDeps` option
+of the `link:{eslint-react-hooks-rules}/exhaustive-deps[react-hooks/exhaustive-deps]` rule.
++
+* Updated `eslint-plugin-react-perf` to `3.4.0`.
+* Updated `globals` to `17.15.0`.
++
+* Aligned the `eslint-plugin-jsx-a11y` rules with `6.10.2`:
+** Enabled the `link:{eslint-jsx-a11y-rules}/anchor-ambiguous-text.md[jsx-a11y/anchor-ambiguous-text]` rule
+as an error.
+** Enabled the `link:{eslint-jsx-a11y-rules}/control-has-associated-label.md[jsx-a11y/control-has-associated-label]`
+rule as an error.
+** Disabled the deprecated `link:{eslint-jsx-a11y-rules}/accessible-emoji.md[jsx-a11y/accessible-emoji]` rule.
+** Disabled the deprecated `link:{eslint-jsx-a11y-rules}/no-onchange.md[jsx-a11y/no-onchange]` rule.
+** Added the pointer and mouse enter/leave handlers
+to the `link:{eslint-jsx-a11y-rules}/mouse-events-have-key-events.md[jsx-a11y/mouse-events-have-key-events]` rule.
+** Reported the redundant `navigation` role on `nav`
+in the `link:{eslint-jsx-a11y-rules}/no-redundant-roles.md[jsx-a11y/no-redundant-roles]` rule.
+
 
 == v0.18.0
 
