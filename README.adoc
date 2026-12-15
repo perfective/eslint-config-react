@@ -81,8 +81,8 @@ The following is the list of available packages and their exports.
 
 === `@perfective/eslint-config-react`
 
-* `perfectiveEslintReactConfig(configs: Linter.Config[] = []): Linter.Config[]`
-— creates a list of flat configs.
+* `perfectiveEslintReactConfig(configs: LinterConfig[] = []): Linter.Config[]`
+— creates a list of flat configs from the given configs and config functions.
 
 === `@perfective/eslint-config-react/typescript-eslint`
 
@@ -98,4 +98,4 @@ for the `@typescript-eslint/naming-convention` rule.
 === `@perfective/eslint-config-react/unicorn`
 
 * `unicornPreventAbbreviations(replacements: UnicornPreventAbbreviationReplacements = {}, options: Partial<Pick<UnicornPreventAbbreviations, 'checkProperties'>> = {}): UnicornPreventAbbreviations`
-— adds React-specific abbreviations for the `unicorn/prevent-abbreviations` rule.
+— adds React-specific abbreviations for the `unicorn/name-replacements` rule.
