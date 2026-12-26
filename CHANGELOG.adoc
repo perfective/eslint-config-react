@@ -11,7 +11,7 @@
 +
 * Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
 to `link:{eslint-config-tags}/v0.36.0[0.36.0]`:
-** Requires Node.js `^22.22.2 || >=24.15.0` (dropped Node.js v20).
+** **Requires Node.js `^22.22.2 || >=24.15.0`** (dropped Node.js v20).
 ** Supports TypeScript v6.0.
 ** See the `link:{eslint-config-tags}/v0.35.0[0.35.0]`,
 `link:{eslint-config-tags}/v0.35.1[0.35.1]`,
