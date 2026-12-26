@@ -50,8 +50,6 @@ const eslintConfig = perfectiveEslintReactConfig([
                 devDependencies: [...jestFiles, ...configurationFiles],
                 peerDependencies: true,
             })],
-            // Reports nothing on ESLint v10 and prints a warning on each run
-            'import-x/no-unused-modules': 'off',
             // The `react-perf` directory and config names follow the plugin name
             'unicorn/name-replacements': ['warn', unicornPreventAbbreviations({
                 perf: false,

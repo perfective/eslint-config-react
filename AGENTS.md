@@ -115,7 +115,7 @@ Common setup:
   and it pins the actions in the `npm` job.
   `Cursor Review`, `Workflow Change`, and `Issue Queue` call reusable workflows
   and do not check out the repository.
-- The Claude, Dependency Review, Cursor Fix, and Publish PR jobs use Node.js `26.14.0`,
+- The Claude, Dependency Review, Cursor Fix, and Publish PR jobs use Node.js `26.15.1`,
   the `CLAUDE_CODE_OAUTH_TOKEN` organization secret of `perfective`, and the Claude GitHub App.
   Each caller passes that secret by name.
   It stays an organization secret.
@@ -128,8 +128,8 @@ Common setup:
   That suppresses lifecycle hooks such as `pretest`, `posttest`, `prepare`, and `postinstall`.
   An invoked script still runs: `npm test` runs `test`, and `npm run lint` runs `lint`.
   Each checkout sets `persist-credentials: false`.
-  Each npm command of a workflow step runs through `isolated_npm`
-  (`env -i` with only `PATH`, `HOME`, `CI`, and `npm_config_ignore_scripts`).
+  Each npm command of a workflow step runs in the `npm-install` and `publish-bump` actions
+  with only `PATH`, `HOME`, `CI`, and `npm_config_ignore_scripts`.
   Each of those jobs sets `--permission-mode default`, so only the allowed tools run.
 - npm publishing uses trusted publishing (OIDC). There is no npm token.
 - `main` requires signed commits.
@@ -201,7 +201,7 @@ A request on a Publish PR is a PR comment (`issue_comment`).
 The callers do not use `secrets: inherit`.
 
 Pin the full commit SHA of a `perfective/ts.build` release, with the release tag as the comment
-(for example, `@0ffff8c6fac0a7a383e4b01e51ed1d17e5afd713 # v0.24.0`).
+(for example, `@0df2a29497ed2e9178f24c3e524ba819dff8e3c8 # v0.25.0`).
 Do not use a branch, a tag without the SHA, a bare SHA, or a commit of `main` (`# main`).
 All callers use the same pin.
 An update of the pin is a workflow change.
@@ -212,7 +212,7 @@ and the maintainer examines it.
 
 `publish.yaml` calls `reusable-publish.yaml` of `perfective/ts.build` for `verify` and `build`.
 The `package` job grants only `contents: read`.
-It passes `run-tests: true` and leaves `node-version` at the default (Node.js 26.14.0).
+It passes `run-tests: true` and leaves `node-version` at the default (Node.js 26.15.1).
 It sets no concurrency group and does not use `secrets: inherit`.
 `verify` reads `vars.RELEASE_SIGNING_KEYS` and `vars.RELEASE_SIGNING_GPG_KEYS` of this repository.
 A called workflow uses the `vars` of the caller, so these are not inputs.
@@ -222,6 +222,8 @@ It is a copy of the `npm` job in `publish.yaml` of `perfective/ts.build`.
 A later change to that job needs the same change here,
 until the job moves into `reusable-publish.yaml`
 (see the roadmap of `perfective/ts.build`).
+That job calls `perfective/ts.build/.github/actions/npm-publish` at the same pin as the reusable workflows.
+The `$/` form cannot be used here: in this caller it would load this repository, not `perfective/ts.build`.
 Only the `npm` job has `id-token: write`.
 It also has `actions: write`,
 so it can list, download, and delete a pending publish, and record one.
@@ -705,13 +707,16 @@ Release procedure:
       for up to 40 minutes.
       npm can accept a publish and show it only after its publish-time scan,
       and the next publish must select its dist-tag from the state after this one.
-      The job writes the pending record as soon as `npm publish` returns.
+      The job writes the pending record before `npm publish` starts,
+      so a cancellation during the publish, when npm may already have accepted the version, still leaves it.
+      A cancellation after the write and before npm starts also leaves it, for a version that npm never got.
       A 4xx rejection removes it
       (`E401`, `ENEEDAUTH`, `E404`, `E403`, `E400`, and `E422`),
       except `E403` for "cannot publish over the previously published versions",
       which means npm already has the version.
       A lost response keeps the record
       (`ETIMEDOUT`, `ECONNRESET`, `EAI_AGAIN`, and `E5xx`).
+      So does npm that cannot start: the step exits 127 or 126, as bash did.
       The upload uses `if: always()`, so a cancellation still uploads the record.
       The record is removed when the registry shows the version and its dist-tag.
       When a lost response kept a record that starts a new line,
@@ -733,13 +738,18 @@ Release procedure:
       is polled until the 40-minute deadline, and the error names the last tag value.
       A record of this version is waited on, and this job does not publish that version again.
       When npm rejects the version after its scan, or a record stays
-      (the dist-tag does not point at the recorded version, or the delete failed),
+      (the dist-tag does not point at the recorded version, the delete failed,
+      or the job was cancelled before npm started),
       each later publish fails for up to 5 days.
       The error names the artifact id and the workflow run id.
       Find the record:
       `gh api 'repos/perfective/eslint-config-react/actions/artifacts?name=npm-publish-pending'`
-      Delete it:
+      Confirm that npm does not list the recorded version at its dist-tag
+      (`npm view <package> dist-tags --json` and `npm view <package> versions --json`),
+      and that the publish of that run did not start or failed.
+      Then delete the record:
       `gh api --method DELETE repos/perfective/eslint-config-react/actions/artifacts/<id>`
+      To publish a version that npm never got, rerun the publish after the delete.
     - A rerun of the job first waits up to 5 minutes for an earlier attempt's publish to appear.
       If that wait ends and the registry read fails, the job stops.
       It does not publish from the registry data taken before the wait.
