@@ -65,7 +65,7 @@ remove the overrides and the `eslint-disable` comments of `import/enforce-node-p
 and use `unicorn/prefer-node-protocol` instead.
 +
 * *Follow the steps of `@perfective/eslint-config`*
-in the "From `v0.34.0` to `v0.35.0`" and "From `v0.35.0` to `v0.36.0`" sections
+in the "From v0.34.0 to v0.35.0" and "From v0.35.0 to v0.36.0" sections
 of its `link:https://github.com/perfective/eslint-config/blob/v0.36.0/MIGRATION_GUIDE.adoc[migration guide]`.
 The example below includes the new and stricter rules of those releases.
 +
@@ -82,13 +82,18 @@ until it has both properties.
 +
 `eslint-plugin-import-x` no longer prints a warning about the `FileEnumerator` API on ESLint v10.
 If you followed the `@perfective/eslint-config` v0.35.0 guide to hide that warning, remove the workaround:
+
 ** remove the `'import-x/no-unused-modules': 'off'` entry that you added only to hide the warning;
 ** remove the `suppressMissingFileEnumeratorAPIWarning` option: it is deprecated and has no effect.
 +
 The config enables neither `missingExports` nor `unusedExports`,
 so the rule still reports nothing by default.
 +
-* *Rename the `unicorn/prevent-abbreviations` rule overrides to `unicorn/name-replacements`* (_if present_):
+* *Rename the `unicorn/prevent-abbreviations` rule overrides to `unicorn/name-replacements`* (_if present_)
+in your configs and in the `eslint-disable` comments.
+After the upgrade, `// eslint-disable-next-line unicorn/prevent-abbreviations` no longer suppresses the check,
+and ESLint reports it as an unused directive.
+Use `// eslint-disable-next-line unicorn/name-replacements` instead.
 +
 .Before
 [source,javascript]
@@ -123,6 +128,38 @@ export default perfectiveEslintReactConfig([
 `unicorn/name-replacements` is the renamed `unicorn/prevent-abbreviations` rule.
 `v0.18.0` already enforced that check,
 so the example below does not turn `unicorn/name-replacements` off.
++
+* *Move the `@stylistic/jsx-sort-props` rule overrides to `react/jsx-sort-props`* (_if present_)
+in your configs and in the `eslint-disable` comments.
+`@stylistic/eslint-plugin` v6.0.0 removed `@stylistic/jsx-sort-props`,
+and this config enables `react/jsx-sort-props`
+with the options that `v0.18.0` set for `@stylistic/jsx-sort-props`.
+Keep the severity (including `'off'`) and the options of your override,
+so the rule keeps your sort order after you remove the temporary `'off'` entry of the example below.
++
+.Before
+[source,javascript]
+----
+export default perfectiveEslintReactConfig([
+    {
+        rules: {
+            '@stylistic/jsx-sort-props': ['warn', { /* ... */ }],
+        },
+    },
+]);
+----
++
+.After
+[source,javascript]
+----
+export default perfectiveEslintReactConfig([
+    {
+        rules: {
+            'react/jsx-sort-props': ['warn', { /* ... */ }],
+        },
+    },
+]);
+----
 +
 * *Move function-component defaults from `defaultProps` to default parameters*
 +
@@ -173,7 +210,9 @@ export default perfectiveEslintReactConfig([
             'react-hooks/capitalized-calls': 'off',
             'react-hooks/exhaustive-deps': 'off',
             'react-hooks/no-deriving-state-in-effects': 'off',
+            'react-hooks/set-state-in-effect': 'off',
             'react-hooks/void-use-memo': 'off',
+            'react-perf/jsx-no-jsx-as-prop': 'off',
             'react/jsx-no-script-url': 'off',
             'react/jsx-sort-props': 'off', // Replaces @stylistic/jsx-sort-props
             'react/no-invalid-html-attribute': 'off',

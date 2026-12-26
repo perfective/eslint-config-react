@@ -62,8 +62,11 @@ of the `link:{eslint-react-rules}/jsx-no-script-url.md[react/jsx-no-script-url]`
 `link:{eslint-react-hooks-rules}/component-hook-factories[react-hooks/component-hook-factories]` rule.
 ** Enabled the `requireExplicitEffectDeps` option
 of the `link:{eslint-react-hooks-rules}/exhaustive-deps[react-hooks/exhaustive-deps]` rule.
+** The `link:{eslint-react-hooks-rules}/set-state-in-effect[react-hooks/set-state-in-effect]` rule
+also reports a synchronous state setter call in `React.useEffect()`.
 +
-* Updated `eslint-plugin-react-perf` to `3.4.0`.
+* Updated `eslint-plugin-react-perf` to `3.4.0`:
+** The `react-perf/jsx-no-jsx-as-prop` rule also reports a shorthand fragment (`<>...</>`) passed as a prop.
 * Patched `globals` to `17.15.1`.
 +
 * Aligned the `eslint-plugin-jsx-a11y` rules with `6.10.2`:
