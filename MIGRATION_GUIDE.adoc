@@ -34,23 +34,27 @@ If you use `rxjsConfig()`, install `eslint-plugin-rxjs-x`.
 `eslint-plugin-react` v7.37.5 and `eslint-plugin-jsx-a11y` v6.10.2
 do not declare ESLint v10 in their `peerDependencies`.
 A plain `npm install` then fails with `ERESOLVE`.
-Install with `npm install --force`,
-or add the same `overrides` that this repository uses
-so those plugins resolve the installed `eslint`:
+Add an `overrides` block so those plugins accept the ESLint v10 peer.
+Use a literal range: npm resolves `"$eslint"` only when `eslint` is a direct dependency,
+and a consumer who installs only this package may not have that entry.
 +
 [source,json]
 ----
 {
     "overrides": {
         "eslint-plugin-jsx-a11y": {
-            "eslint": "$eslint"
+            "eslint": "^10.17.0"
         },
         "eslint-plugin-react": {
-            "eslint": "$eslint"
+            "eslint": "^10.17.0"
         }
     }
 }
 ----
++
+`npm install --force` also installs through that conflict,
+but it applies only to that command.
+A later `npm install` fails with `ERESOLVE` again unless you pass `--force` again.
 +
 * *Rename the `+import/*+` rules to `+import-x/*+`*
 in your configs and in the `eslint-disable` comments.

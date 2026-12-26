@@ -23,8 +23,10 @@ for [React](https://react.dev) development.
     Required peer dependencies are installed automatically.
     `eslint-plugin-react` and `eslint-plugin-jsx-a11y` do not declare ESLint v10 support,
     so `npm install` can fail with `ERESOLVE`.
-    Install with `npm install --force`,
-    or override the `eslint` peer of those two plugins to the installed `eslint` version.
+    Override the `eslint` peer of those two plugins to `^10.17.0`.
+    Use a literal range: `"$eslint"` works only when `eslint` is a direct dependency.
+    `npm install --force` also works for that one command;
+    a later install needs `--force` again.
 
 2. Import `perfectiveEslintReactConfig` into `eslint.config.js`:
 
