@@ -23,6 +23,12 @@ npm install --save-dev @perfective/eslint-config-react
 ----
 +
 Required peer dependencies are installed automatically.
+`eslint-plugin-react` and `eslint-plugin-jsx-a11y` do not declare ESLint v10 support,
+so `npm install` can fail with `ERESOLVE`.
+Override the `eslint` peer of those two plugins to `^10.17.0`.
+Use a literal range: `"$eslint"` works only when `eslint` is a direct dependency.
+`npm install --force` also works for that one command;
+a later install needs `--force` again.
 +
 . Import `perfectiveEslintReactConfig` into `eslint.config.js`:
 +
@@ -81,8 +87,8 @@ The following is the list of available packages and their exports.
 
 === `@perfective/eslint-config-react`
 
-* `perfectiveEslintReactConfig(configs: Linter.Config[] = []): Linter.Config[]`
-— creates a list of flat configs.
+* `perfectiveEslintReactConfig(configs: LinterConfig[] = []): Linter.Config[]`
+— creates a list of flat configs from the given configs and config functions.
 
 === `@perfective/eslint-config-react/typescript-eslint`
 
@@ -98,4 +104,4 @@ for the `@typescript-eslint/naming-convention` rule.
 === `@perfective/eslint-config-react/unicorn`
 
 * `unicornPreventAbbreviations(replacements: UnicornPreventAbbreviationReplacements = {}, options: Partial<Pick<UnicornPreventAbbreviations, 'checkProperties'>> = {}): UnicornPreventAbbreviations`
-— adds React-specific abbreviations for the `unicorn/prevent-abbreviations` rule.
+— adds React-specific abbreviations for the `unicorn/name-replacements` rule.
