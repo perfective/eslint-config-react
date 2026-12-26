@@ -11,27 +11,78 @@ Migration between minor versions follows the same steps:
 
 == From `v0.18.0` to `v0.19.0`
 
-* *Migrate to ESLint v10*:
+* *Update Node.js to `^22.22.2 || >=24.15.0`* (Node.js v20 is no longer supported).
 +
-** Use Node.js `^22.22.2 || >=24.15.0`.
-Node.js v20 is no longer supported.
-** Update `eslint` to `^10.16.0`
-and the other peer dependencies (_if explicitly configured in `package.json`_).
-** Replace `eslint-plugin-import` with `eslint-plugin-import-x` (_if explicitly configured in `package.json`_).
-** Rename the `import/*` rules, settings, and inline `eslint-disable` comments to `import-x/*` (_if present_).
-For example, change `import/no-cycle` to `import-x/no-cycle`.
-** Add `whitelist: []` to the objects of the `ImportNoExtraneousDependencies` type (_if present_).
-** Replace or remove the overrides of the rules that the plugins removed (_if present_):
-*** Replace `@stylistic/exp-list-style` with `@stylistic/list-style`.
-*** Replace `unicorn/no-array-for-each` with `unicorn/no-for-each`.
-*** Replace `rxjs-x/no-ignored-observable` with `rxjs-x/no-floating-observables`.
-*** Remove `@stylistic/jsx-indent`, `@stylistic/jsx-props-no-multi-spaces`, `@stylistic/jsx-sort-props`,
-`import/enforce-node-protocol-usage`, and `rxjs-x/no-compat`.
-** Move the overrides of `@typescript-eslint/no-loop-func` and `@typescript-eslint/no-restricted-imports`
-to the core `no-loop-func` and `no-restricted-imports` rules (_if present_).
+* *Update ESLint to v10 and the peer dependencies*:
 +
-For the other changes of `@perfective/eslint-config`, see the "From `v0.34.0` to `v0.35.0`" section
-of its `link:https://github.com/perfective/eslint-config/blob/v0.35.1/MIGRATION_GUIDE.adoc[migration guide]`.
+_If explicitly configured in_ `package.json`
++
+** `eslint` to `^10.17.0`;
+** `@perfective/eslint-config` to `~0.36.0`;
+** replace `eslint-plugin-import` with `eslint-plugin-import-x`.
++
+npm installs the required peer dependencies of `@perfective/eslint-config`,
+including `eslint-plugin-unicorn` v81 (a new major version).
+If your `package.json` lists a required peer of that package
+(for example, `eslint`, `typescript-eslint`, or `eslint-plugin-unicorn`),
+update it in the same command.
+Otherwise, npm fails with `ERESOLVE`.
+Install the optional plugins that you use with the versions in those `peerDependencies`
+(for example, `eslint-plugin-jest@^29.18.3` and `eslint-plugin-cypress@^7.3.0`).
+If you use `rxjsConfig()`, install `eslint-plugin-rxjs-x`.
++
+`eslint-plugin-react` v7.37.5 and `eslint-plugin-jsx-a11y` v6.10.2
+do not declare ESLint v10 in their `peerDependencies`.
+A plain `npm install` then fails with `ERESOLVE`.
+Install with `npm install --force`,
+or add the same `overrides` that this repository uses
+so those plugins resolve the installed `eslint`:
++
+[source,json]
+----
+{
+    "overrides": {
+        "eslint-plugin-jsx-a11y": {
+            "eslint": "$eslint"
+        },
+        "eslint-plugin-react": {
+            "eslint": "$eslint"
+        }
+    }
+}
+----
++
+* *Rename the `+import/*+` rules to `+import-x/*+`*
+in your configs and in the `eslint-disable` comments.
+Also rename the `+import/*+` settings (for example, `import/resolver`, `import/parsers`, and `import/extensions`)
+to `+import-x/*+`.
+`eslint-plugin-import-x` has no `enforce-node-protocol-usage` rule:
+remove the overrides and the `eslint-disable` comments of `import/enforce-node-protocol-usage`,
+and use `unicorn/prefer-node-protocol` instead.
++
+* *Follow the steps of `@perfective/eslint-config`*
+in the "From `v0.34.0` to `v0.35.0`" and "From `v0.35.0` to `v0.36.0`" sections
+of its `link:https://github.com/perfective/eslint-config/blob/v0.36.0/MIGRATION_GUIDE.adoc[migration guide]`.
+The example below includes the new and stricter rules of those releases.
++
+* *Add `whitelist` and `transitiveDependencies` to the `ImportNoExtraneousDependencies` objects*
++
+The `ImportNoExtraneousDependencies` interface (`@perfective/eslint-config/import`)
+requires `whitelist: string[]` since `@perfective/eslint-config` v0.35.0
+and `transitiveDependencies: Record<string, string[]>` since v0.36.0.
+`importNoExtraneousDependencies()` sets `whitelist` to `[]` and `transitiveDependencies` to `{}`.
+An object that you type with the interface fails to compile
+until it has both properties.
++
+* *Remove the `import-x/no-unused-modules` workaround*
++
+`eslint-plugin-import-x` no longer prints a warning about the `FileEnumerator` API on ESLint v10.
+If you followed the `@perfective/eslint-config` v0.35.0 guide to hide that warning, remove the workaround:
+** remove the `'import-x/no-unused-modules': 'off'` entry that you added only to hide the warning;
+** remove the `suppressMissingFileEnumeratorAPIWarning` option: it is deprecated and has no effect.
++
+The config enables neither `missingExports` nor `unusedExports`,
+so the rule still reports nothing by default.
 +
 * *Rename the `unicorn/prevent-abbreviations` rule overrides to `unicorn/name-replacements`* (_if present_):
 +
@@ -65,7 +116,40 @@ export default perfectiveEslintReactConfig([
 ]);
 ----
 +
-* Disable and gradually enable new rules in the `eslint.config.js`:
+`unicorn/name-replacements` is the renamed `unicorn/prevent-abbreviations` rule.
+`v0.18.0` already enforced that check,
+so the example below does not turn `unicorn/name-replacements` off.
++
+* *Move function-component defaults from `defaultProps` to default parameters*
++
+`react/require-default-props` now uses `functions: 'defaultArguments'`
+and `forbidDefaultForRequired: true`.
+React 19 removed `defaultProps` for function components,
+so a function component must declare its defaults in the parameter list.
+Class components still use `defaultProps`.
++
+* *Disable and gradually enable new and stricter rules*:
++
+The example turns off the newly enabled React rules,
+the existing React rules that report more problems,
+and the new and stricter rules of `@perfective/eslint-config` `0.35.0` and `0.36.0`.
+The list includes the newly enabled rules,
+the rules that changed from a warning to an error,
+the rules with stricter options,
+and the rules that report more after the plugin updates.
+`react/jsx-sort-props` replaces `@stylistic/jsx-sort-props`,
+which `@stylistic/eslint-plugin` v6.0.0 removed;
+`v0.18.0` already enforced that sort as a warning.
+The core `no-loop-func` and `no-restricted-imports` rules
+are newly enabled for TypeScript files only,
+so the example turns them off only for these files,
+to keep their checks of JavaScript files.
+Merge these entries into the `rules` of your existing config objects:
+a key that is already in the object fails `no-dupe-keys`.
+ESLint accepts `'off'` for a rule of a plugin that no config registers,
+so you can keep the entries of the optional plugins that you do not use.
+The example leaves out `@stylistic/jsx-shorthand-boolean` and `@stylistic/jsx-shorthand-fragment`,
+because this package sets both to `off`.
 +
 .eslint.config.js
 [source,javascript]
@@ -77,39 +161,87 @@ export default perfectiveEslintReactConfig([
     // ...Optional plugins configs...
     {
         rules: {
-            // From @perfective/eslint-config v0.35: existing rules that report more problems
+            // React rules that are new or stricter in this release
+            'jsx-a11y/anchor-ambiguous-text': 'off',
+            'jsx-a11y/control-has-associated-label': 'off',
+            'jsx-a11y/mouse-events-have-key-events': 'off',
+            'jsx-a11y/no-redundant-roles': 'off',
+            'react-hooks/capitalized-calls': 'off',
+            'react-hooks/exhaustive-deps': 'off',
+            'react-hooks/no-deriving-state-in-effects': 'off',
+            'react-hooks/void-use-memo': 'off',
+            'react/jsx-no-script-url': 'off',
+            'react/jsx-sort-props': 'off', // Replaces @stylistic/jsx-sort-props
+            'react/no-invalid-html-attribute': 'off',
+            'react/no-unescaped-entities': 'off',
+            'react/no-unsafe': 'off',
+            'react/no-unused-class-component-methods': 'off',
+            'react/no-unused-prop-types': 'off',
+            'react/require-default-props': 'off',
+
+            // Existing @perfective/eslint-config rules that report more problems
+            'func-name-matching': 'off',
             'max-nested-callbacks': 'off',
             'no-constant-binary-expression': 'off',
+            'no-proto': 'off',
             'no-shadow-restricted-names': 'off',
             'no-unmodified-loop-condition': 'off',
+            '@stylistic/indent': 'off',
+            '@stylistic/max-len': 'off',
             '@stylistic/no-extra-parens': 'off',
             '@stylistic/no-multi-spaces': 'off',
             '@typescript-eslint/adjacent-overload-signatures': 'off',
             '@typescript-eslint/await-thenable': 'off',
             '@typescript-eslint/no-misused-promises': 'off',
+            '@typescript-eslint/no-redundant-type-constituents': 'off',
             '@typescript-eslint/no-unnecessary-type-assertion': 'off',
+            '@typescript-eslint/prefer-optional-chain': 'off',
+            'import-x/export': 'off',
             'import-x/extensions': 'off',
+            'import-x/namespace': 'off',
+            'import-x/no-cycle': 'off',
+            'import-x/no-default-export': 'off',
+            'import-x/no-duplicates': 'off',
+            'import-x/no-import-module-exports': 'off',
+            'import-x/no-unresolved': 'off',
+            'jsdoc/check-param-names': 'off',
+            'jsdoc/imports-as-dependencies': 'off',
+            'jsdoc/no-undefined-types': 'off',
+            'jsdoc/require-description-complete-sentence': 'off',
+            'jsdoc/require-rejects': 'off',
             'jsdoc/tag-lines': 'off',
             'jsdoc/type-formatting': 'off',
+            'unicorn/custom-error-definition': 'off',
             'unicorn/expiring-todo-comments': 'off',
             'unicorn/explicit-length-check': 'off',
             'unicorn/no-immediate-mutation': 'off',
+            'unicorn/no-invalid-argument-count': 'off',
+            'unicorn/no-unnecessary-array-flat-map': 'off',
+            'unicorn/no-unnecessary-default-arguments': 'off',
+            'unicorn/no-unsafe-string-replacement': 'off',
+            'unicorn/no-useless-spread': 'off',
             'unicorn/numeric-separators-style': 'off',
+            'unicorn/prefer-class-fields': 'off',
             'unicorn/prefer-default-parameters': 'off',
             'unicorn/prefer-dom-node-text-content': 'off',
+            'unicorn/prefer-import-meta-properties': 'off',
             'unicorn/prefer-math-min-max': 'off',
             'unicorn/prefer-math-trunc': 'off',
+            'unicorn/prefer-minimal-ternary': 'off',
+            'unicorn/prefer-modern-dom-apis': 'off',
 
-            // From @perfective/eslint-config v0.35: new rules
+            // New @perfective/eslint-config rules
             '@typescript-eslint/no-generated-empty-object-type': 'off',
             '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
             '@typescript-eslint/no-unsafe-enum-assignment': 'off',
+            '@typescript-eslint/no-unsafe-operand': 'off',
+            '@typescript-eslint/no-unused-destructure-type-properties': 'off',
             '@typescript-eslint/related-getter-setter-pairs': 'off',
             '@typescript-eslint/strict-void-return': 'off',
             '@stylistic/list-style': 'off',
             'import-x/avoid-re-export-all': 'off',
+            'import-x/no-self-package-import': 'off',
             'import-x/prefer-namespace-import': 'off',
-            'jsdoc/no-undefined-types': 'off',
             'jsdoc/no-unnecessary-type-assertion': 'off',
             'jsdoc/normalize-see-links': 'off',
             'n/prefer-global/crypto': 'off',
@@ -133,7 +265,7 @@ export default perfectiveEslintReactConfig([
             'unicorn/explicit-timer-delay': 'off',
             'unicorn/isolated-functions': 'off',
             'unicorn/iteration-fallback-style': 'off',
-            'unicorn/name-replacements': 'off',
+            'unicorn/no-adjacent-block-comments': 'off',
             'unicorn/no-array-concat-in-loop': 'off',
             'unicorn/no-array-fill-with-reference-type': 'off',
             'unicorn/no-array-from-fill': 'off',
@@ -145,6 +277,7 @@ export default perfectiveEslintReactConfig([
             'unicorn/no-boolean-sort-comparator': 'off',
             'unicorn/no-break-in-nested-loop': 'off',
             'unicorn/no-canvas-to-image': 'off',
+            'unicorn/no-caught-error-message-rewrite': 'off',
             'unicorn/no-chained-comparison': 'off',
             'unicorn/no-collection-bracket-access': 'off',
             'unicorn/no-computed-property-existence-check': 'off',
@@ -166,7 +299,6 @@ export default perfectiveEslintReactConfig([
             'unicorn/no-incorrect-query-selector': 'off',
             'unicorn/no-incorrect-template-string-interpolation': 'off',
             'unicorn/no-ineffective-csp-directives': 'off',
-            'unicorn/no-invalid-argument-count': 'off',
             'unicorn/no-invalid-boolean-attribute-value': 'off',
             'unicorn/no-invalid-character-comparison': 'off',
             'unicorn/no-invalid-dom-token': 'off',
@@ -182,6 +314,7 @@ export default perfectiveEslintReactConfig([
             'unicorn/no-late-current-target-access': 'off',
             'unicorn/no-late-event-control': 'off',
             'unicorn/no-loop-iterable-mutation': 'off',
+            'unicorn/no-magic-escape-sequences': 'off',
             'unicorn/no-mismatched-map-key': 'off',
             'unicorn/no-misrefactored-assignment': 'off',
             'unicorn/no-missing-local-resource': 'off',
@@ -202,10 +335,9 @@ export default perfectiveEslintReactConfig([
             'unicorn/no-top-level-assignment-in-function': 'off',
             'unicorn/no-top-level-side-effects': 'off',
             'unicorn/no-transition-all': 'off',
+            'unicorn/no-two-element-array-literal-loop': 'off',
             'unicorn/no-uncalled-method': 'off',
             'unicorn/no-undeclared-class-members': 'off',
-            'unicorn/no-unnecessary-array-flat-map': 'off',
-            'unicorn/no-unnecessary-default-arguments': 'off',
             'unicorn/no-unnecessary-fetch-options': 'off',
             'unicorn/no-unnecessary-global-this': 'off',
             'unicorn/no-unnecessary-nested-ternary': 'off',
@@ -221,7 +353,6 @@ export default perfectiveEslintReactConfig([
             'unicorn/no-unsafe-promise-all-settled-values': 'off',
             'unicorn/no-unsafe-property-key': 'off',
             'unicorn/no-unsafe-sqlite-interpolation': 'off',
-            'unicorn/no-unsafe-string-replacement': 'off',
             'unicorn/no-unused-builtin-method-return': 'off',
             'unicorn/no-unused-iterator-helper': 'off',
             'unicorn/no-url-in-search-params': 'off',
@@ -262,9 +393,10 @@ export default perfectiveEslintReactConfig([
             'unicorn/prefer-literal-ascii': 'off',
             'unicorn/prefer-location-assign': 'off',
             'unicorn/prefer-map-from-entries': 'off',
+            'unicorn/prefer-map-get': 'off',
             'unicorn/prefer-math-abs': 'off',
             'unicorn/prefer-math-constants': 'off',
-            'unicorn/prefer-minimal-ternary': 'off',
+            'unicorn/prefer-named-character-references': 'off',
             'unicorn/prefer-number-coercion': 'off',
             'unicorn/prefer-number-is-safe-integer': 'off',
             'unicorn/prefer-object-define-properties': 'off',
@@ -286,6 +418,7 @@ export default perfectiveEslintReactConfig([
             'unicorn/prefer-single-replace': 'off',
             'unicorn/prefer-smaller-scope': 'off',
             'unicorn/prefer-split-limit': 'off',
+            'unicorn/prefer-string-coercion': 'off',
             'unicorn/prefer-string-match-all': 'off',
             'unicorn/prefer-string-pad-start-end': 'off',
             'unicorn/prefer-string-repeat': 'off',
@@ -308,6 +441,7 @@ export default perfectiveEslintReactConfig([
             // If eslint-plugin-cypress is used
             'cypress/no-and': 'off',
             'cypress/no-unnecessary-assertions': 'off',
+            'cypress/prefer-cypress-actions': 'off',
 
             // If eslint-plugin-jest is used
             'jest/no-conditional-in-test': 'off',
@@ -320,18 +454,10 @@ export default perfectiveEslintReactConfig([
             // If eslint-plugin-rxjs-x is used
             'rxjs-x/finnish': 'off',
             'rxjs-x/no-ignored-default-value': 'off',
+            'rxjs-x/no-internal': 'off',
             'rxjs-x/no-misused-observables': 'off',
             'rxjs-x/no-subscribe-in-pipe': 'off',
             'rxjs-x/prefer-root-operators': 'off',
-
-            // From @perfective/eslint-config-react v0.19
-            'jsx-a11y/anchor-ambiguous-text': 'off',
-            'jsx-a11y/control-has-associated-label': 'off',
-            'react-hooks/capitalized-calls': 'off',
-            'react-hooks/no-deriving-state-in-effects': 'off',
-            'react-hooks/void-use-memo': 'off',
-            'react/jsx-sort-props': 'off',
-            'react/no-unused-class-component-methods': 'off',
         },
     },
     {

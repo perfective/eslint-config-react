@@ -7,23 +7,21 @@
 
 == v0.19.0
 
-* **Migrated to ESLint v10**.
+* **Migrated to ESLint v10** (`eslint` peer dependency `^10.17.0`).
 +
-* **Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
-to `link:{eslint-config-tags}/v0.35.1[0.35.1]`**:
-+
-** **Required Node.js `^22.22.2 || >=24.15.0`** (the minimum of `eslint-plugin-jsdoc` v65).
+* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
+to `link:{eslint-config-tags}/v0.36.0[0.36.0]`:
+** Requires Node.js `^22.22.2 || >=24.15.0` (dropped Node.js v20).
 ** Supports TypeScript v6.0.
-** Upgraded the `eslint` peer dependency to `^10.16.0`.
-** Replaced the `eslint-plugin-import` peer dependency with `eslint-plugin-import-x`.
-** **Renamed the `import/*` rules and settings to `import-x/*`**.
-** Disabled the `unicorn/consistent-boolean-name` rule.
-** Disabled the `unicorn/max-nested-calls` rule.
+** See the `link:{eslint-config-tags}/v0.35.0[0.35.0]`,
+`link:{eslint-config-tags}/v0.35.1[0.35.1]`,
+and `link:{eslint-config-tags}/v0.36.0[0.36.0]` changelog sections
+for the other changes in that update.
 +
-* Changed the npm dist-tag of a lower stable release from a legacy `vX.Y.x` branch to `lts-v0.<minor>`.
 * Added the `@eslint/compat` dependency
 to wrap the `eslint-plugin-react` rules with `fixupRule()` for ESLint v10.
-* `perfectiveEslintReactConfig()` accepts config functions (`LinterConfig`).
+`eslint-plugin-react` v7.37.5 still uses the context methods that ESLint v10 removed.
+* Allowed config functions (`LinterConfig`) in `perfectiveEslintReactConfig()`.
 * Moved the React-specific abbreviations from the `unicorn/prevent-abbreviations` rule
 to the `unicorn/name-replacements` rule.
 * Set the `jsx` option of the `link:{eslint-stylistic-rules}/indent[@stylistic/indent]` rule to `4`.
@@ -66,7 +64,7 @@ of the `link:{eslint-react-rules}/jsx-no-script-url.md[react/jsx-no-script-url]`
 of the `link:{eslint-react-hooks-rules}/exhaustive-deps[react-hooks/exhaustive-deps]` rule.
 +
 * Updated `eslint-plugin-react-perf` to `3.4.0`.
-* Updated `globals` to `17.15.0`.
+* Patched `globals` to `17.15.1`.
 +
 * Aligned the `eslint-plugin-jsx-a11y` rules with `6.10.2`:
 ** Enabled the `link:{eslint-jsx-a11y-rules}/anchor-ambiguous-text.md[jsx-a11y/anchor-ambiguous-text]` rule
@@ -79,6 +77,10 @@ rule as an error.
 to the `link:{eslint-jsx-a11y-rules}/mouse-events-have-key-events.md[jsx-a11y/mouse-events-have-key-events]` rule.
 ** Reported the redundant `navigation` role on `nav`
 in the `link:{eslint-jsx-a11y-rules}/no-redundant-roles.md[jsx-a11y/no-redundant-roles]` rule.
++
+* Started to publish backports to older supported `0.x` lines with the `lts-v0.<minor>` npm dist-tag
+(for example, `lts-v0.18`).
+Only the versions of the `latest` and `lts-*` dist-tags are supported.
 
 
 == v0.18.0
