@@ -13,7 +13,7 @@
     "lockFileMaintenance": {
         "enabled": true,
         "dependencyDashboardApproval": true,
-        "commitMessageAction": "Update package-lock.json"
+        "commitMessageAction": "Update package-lock.json dependencies"
     },
     "vulnerabilityAlerts": {
         "labels": ["dependencies", "vulnerability"]
