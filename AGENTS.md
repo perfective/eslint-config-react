@@ -821,7 +821,7 @@ npm dist-tags:
 One dependency change per commit.
 Verbs follow the **dependency** SemVer:
 `Patch X to vA.B.C` (patch), `Update X to vA.B.C` (minor), `Upgrade X to vA.B.C` (major).
-A lock file maintenance commit (only `package-lock.json` changes) has the title `Refresh the lockfile`.
+A lock file maintenance commit (only `package-lock.json` changes) has the title `Update package-lock.json dependencies`.
 
 - `@perfective/eslint-config` is the only runtime dependency (`~` range).
   Its update brings ESLint, `typescript-eslint`, and the base plugins;
@@ -862,8 +862,9 @@ move with the `@perfective/build` update.
 These rules also stop the vulnerability-fix PRs for those packages.
 The rules list the packages by name:
 when `@perfective/eslint-config` or `@perfective/build` adds or removes a peer, update the list in the same commit.
-Each week, Renovate also opens a lock file maintenance PR (`lockFileMaintenance`),
-titled `Refresh the lockfile`, on the `renovate/lock-file-maintenance` branch.
+Lock file maintenance (`lockFileMaintenance`) waits for approval in the Dependency Dashboard.
+After approval, Renovate opens a lock file maintenance PR,
+titled `Update package-lock.json dependencies`, on the `renovate/lock-file-maintenance` branch.
 This PR regenerates `package-lock.json` and is the only path for transitive dependency updates.
 
 ### Agent skills
